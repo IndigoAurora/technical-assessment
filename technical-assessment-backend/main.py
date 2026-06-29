@@ -1,6 +1,21 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import List, Optional
 
 app = FastAPI()
+
+"""PYDANTIC MODELS!!!"""
+class Answer(BaseModel):
+    question_id: str
+    answer: Optional[str] = None #multiple choice
+    code: Optional[str] = None #for coding questions
+
+class AssessmentSubmission(BaseModel):
+    user_id: str
+    answers: List[Answer]
+
+
+"""ROUTES!!!!!!!!"""
 
 @app.get("/")
 def read_root():
@@ -30,3 +45,12 @@ def get_assessment(user_id: str):
             }
         ]
     }
+
+# the POST route!
+@app.post("/api/submit")
+def submit_assessment(submission: AssessmentSubmission):
+    # In the future, we will save this to PostgreSQL here, for now, we just print it in vscode to see if it works
+    print(f"Received submission from User: {submission.user_id}")
+    print(f"Answers provided: {len(submission.answers)}")
+    
+    return {"status": "success", "message": "Assessment submitted for evaluation."}
