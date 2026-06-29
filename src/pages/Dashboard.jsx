@@ -101,7 +101,7 @@ const Dashboard = () => {
           </div>
 
           <button
-              onClick={() => navigate("/assessment-start")}
+              onClick={() => navigate("/assessment")}
             className="bg-gradient-to-r from-blue-700 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 hover:scale-105 transition"
           >
             <PlayCircle size={20} />
