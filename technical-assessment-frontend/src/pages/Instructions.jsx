@@ -123,9 +123,7 @@ const Instructions = () => {
             Back
           </button>
 
-          <button className="px-8 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
-            I Understand, Continue
-          </button>
+          
 
         </div>
 
