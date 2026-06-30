@@ -1,3 +1,4 @@
+
 import { Routes, Route } from "react-router-dom";
 
 import Dashboard from "../pages/Dashboard";
@@ -8,11 +9,15 @@ import Submitted from "../pages/Submitted";
 import Profile from "../pages/Profile";
 import Support from "../pages/Support";
 
+import AdminDashboard from "../pages/admin/AdminDashboard";
+
 import Layout from "../components/layout/Layout";
+import AdminLayout from "../components/layout/AdminLayout";
 
 const AppRoutes = () => {
   return (
     <Routes>
+      {/* Candidate Routes */}
 
       <Route
         path="/"
@@ -23,7 +28,6 @@ const AppRoutes = () => {
         }
       />
 
-      {/* Assessment Landing Page */}
       <Route
         path="/assessment"
         element={
@@ -33,7 +37,6 @@ const AppRoutes = () => {
         }
       />
 
-      {/* Actual Assessment Page */}
       <Route
         path="/assessment-test"
         element={
@@ -79,6 +82,14 @@ const AppRoutes = () => {
         }
       />
 
+      {/* Admin Routes */}
+
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route
+          path="dashboard"
+          element={<AdminDashboard />}
+        />
+      </Route>
     </Routes>
   );
 };
