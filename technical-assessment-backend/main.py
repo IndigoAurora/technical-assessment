@@ -1,8 +1,23 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
+#new imports
+import models
+from database import engine, get_db
+from sqlalchemy.orm import Session
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5174"], # Kajal's exact React URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+models.Base.metadata.create_all(bind=engine)# this build the tables from models.py
 
 """PYDANTIC MODELS!!!"""
 class Answer(BaseModel):
@@ -48,9 +63,22 @@ def get_assessment(user_id: str):
 
 # the POST route!
 @app.post("/api/submit")
-def submit_assessment(submission: AssessmentSubmission):
-    # In the future, we will save this to PostgreSQL here, for now, we just print it in vscode to see if it works
-    print(f"Received submission from User: {submission.user_id}")
-    print(f"Answers provided: {len(submission.answers)}")
+def submit_assessment(submission: AssessmentSubmission, db: Session = Depends(get_db)):
     
-    return {"status": "success", "message": "Assessment submitted for evaluation."}
+    # answers list into a standard dictionary so JSON can store it
+    new_result = models.AssessmentResult(
+        user_id=submission.user_id,
+        score=0,  # We can calculate this later!
+        answers=[answer.dict() for answer in submission.answers], 
+        status="submitted"
+    )
+    
+    db.add(new_result)
+    
+    db.commit()
+    
+    db.refresh(new_result)
+    
+    print(f"SUCCESS! Saved to database with ID: {new_result.id}")
+    
+    return {"status": "success", "message": "Assessment saved to database!"}
