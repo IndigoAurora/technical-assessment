@@ -32,7 +32,7 @@ const Submitted = () => {
         </div>
 
         <Link
-          to="/dashboard"
+          to="/"
           className="inline-block mt-8 bg-[#0F1F5C] text-white px-6 py-3 rounded-xl hover:bg-[#162a7a] transition"
         >
           Back to Dashboard
