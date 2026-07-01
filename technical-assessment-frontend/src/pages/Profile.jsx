@@ -25,7 +25,7 @@ const Profile = () => {
 
             <div className="flex-1 text-center md:text-left">
               <h1 className="text-3xl font-bold text-[#0F1F5C]">
-                Kajal Sharma
+                Kajal Kashayp
               </h1>
 
               <p className="text-slate-500 mt-1">
@@ -74,7 +74,7 @@ const Profile = () => {
                   </p>
 
                   <h3 className="font-semibold text-slate-900">
-                    Kajal Sharma
+                    Kajal Kashayp
                   </h3>
                 </div>
               </div>
@@ -165,7 +165,7 @@ const Profile = () => {
 
                 <div>
                   <h3 className="font-semibold text-slate-900">
-                    Kajal_Sharma_Resume.pdf
+                    Kajal_Kashayp_Resume.pdf
                   </h3>
 
                   <p className="text-sm text-slate-500">

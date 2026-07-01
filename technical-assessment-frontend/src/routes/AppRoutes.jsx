@@ -1,5 +1,4 @@
-
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Dashboard from "../pages/Dashboard";
 import Assessment from "../pages/Assessment";
@@ -10,6 +9,14 @@ import Profile from "../pages/Profile";
 import Support from "../pages/Support";
 
 import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminCandidates from "../pages/admin/AdminCandidates";
+import AdminAssessments from "../pages/admin/AdminAssessments";
+import AdminQuestions from "../pages/admin/AdminQuestions";
+import AdminLiveMonitoring from "../pages/admin/AdminLiveMonitoring";
+import AdminViolations from "../pages/admin/AdminViolations";
+import AdminResults from "../pages/admin/AdminResults";
+import AdminReports from "../pages/admin/AdminReports";
+import AdminSettings from "../pages/admin/AdminSettings";
 
 import Layout from "../components/layout/Layout";
 import AdminLayout from "../components/layout/AdminLayout";
@@ -86,8 +93,58 @@ const AppRoutes = () => {
 
       <Route path="/admin" element={<AdminLayout />}>
         <Route
+          index
+          element={
+            <Navigate
+              to="/admin/dashboard"
+              replace
+            />
+          }
+        />
+
+        <Route
           path="dashboard"
           element={<AdminDashboard />}
+        />
+
+        <Route
+          path="candidates"
+          element={<AdminCandidates />}
+        />
+
+        <Route
+          path="assessments"
+          element={<AdminAssessments />}
+        />
+
+        <Route
+          path="questions"
+          element={<AdminQuestions />}
+        />
+
+        <Route
+          path="live-monitoring"
+          element={<AdminLiveMonitoring />}
+        />
+
+        <Route
+          path="violations"
+          element={<AdminViolations />}
+        />
+
+        <Route
+          path="results"
+          element={<AdminResults />}
+        />
+
+        <Route
+          path="reports"
+          element={<AdminReports />}
+        />
+
+        <Route
+          path="settings"
+          element={<AdminSettings />}
         />
       </Route>
     </Routes>
