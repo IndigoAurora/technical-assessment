@@ -1,4 +1,9 @@
-import { Search, CalendarDays, ChevronDown } from "lucide-react";
+import {
+  Search,
+  CalendarDays,
+  ChevronDown,
+  UserCircle2,
+} from "lucide-react";
 
 const AdminNavbar = () => {
   return (
@@ -31,7 +36,7 @@ const AdminNavbar = () => {
         </div>
 
         {/* Date */}
-        <button className="flex items-center gap-2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-700 hover:bg-slate-100">
+        <button className="flex items-center gap-2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition">
           <CalendarDays size={18} />
           June 24, 2026
           <ChevronDown size={15} />
@@ -39,11 +44,12 @@ const AdminNavbar = () => {
 
         {/* Profile */}
         <div className="flex items-center gap-3 pl-2">
-          <img
-            src="https://i.pravatar.cc/100?img=12"
-            alt="Admin"
-            className="w-10 h-10 rounded-full object-cover"
-          />
+          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+            <UserCircle2
+              size={28}
+              className="text-[#081B4B]"
+            />
+          </div>
 
           <div>
             <p className="font-semibold text-slate-800">
@@ -51,7 +57,7 @@ const AdminNavbar = () => {
             </p>
 
             <p className="text-xs text-slate-500">
-              Super Administrator
+              Administrator
             </p>
           </div>
         </div>

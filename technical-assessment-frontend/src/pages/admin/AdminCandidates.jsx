@@ -54,10 +54,10 @@ const CandidatesContent = () => {
       {/* Analytics Summary Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-1">
         {/* Total Candidates */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-4xl font-bold text-slate-900">
+              <h2 className="text-3xl font-bold text-slate-900">
                 248
               </h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">
@@ -68,21 +68,14 @@ const CandidatesContent = () => {
               <Users size={22} className="text-blue-600" />
             </div>
           </div>
-          <div className="mt-3 text-sm">
-            <span className="text-emerald-600 font-semibold">
-              ↑ 12.5%
-            </span>
-            <span className="text-slate-500 ml-2">
-              from last month
-            </span>
-          </div>
+         
         </div>
 
         {/* Active Candidates */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-4xl font-bold text-slate-900">
+              <h2 className="text-3xl font-bold text-slate-900">
                 164
               </h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">
@@ -93,21 +86,14 @@ const CandidatesContent = () => {
               <CheckCircle size={22} className="text-emerald-600" />
             </div>
           </div>
-          <div className="mt-3 text-sm">
-            <span className="text-emerald-600 font-semibold">
-              ↑ 8.3%
-            </span>
-            <span className="text-slate-500 ml-2">
-              from last month
-            </span>
-          </div>
+         
         </div>
 
         {/* Completed Assessments */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-4xl font-bold text-slate-900">
+              <h2 className="text-3xl font-bold text-slate-900">
                 84
               </h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">
@@ -118,21 +104,14 @@ const CandidatesContent = () => {
               <Award size={22} className="text-purple-600" />
             </div>
           </div>
-          <div className="mt-3 text-sm">
-            <span className="text-emerald-600 font-semibold">
-              ↑ 15.2%
-            </span>
-            <span className="text-slate-500 ml-2">
-              from last month
-            </span>
-          </div>
+         
         </div>
 
         {/* Pending Assessments */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-4xl font-bold text-slate-900">
+              <h2 className="text-3xl font-bold text-slate-900">
                 32
               </h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">
@@ -143,14 +122,7 @@ const CandidatesContent = () => {
               <Clock size={22} className="text-orange-500" />
             </div>
           </div>
-          <div className="mt-3 text-sm">
-            <span className="text-red-500 font-semibold">
-              ↓ 5.1%
-            </span>
-            <span className="text-slate-500 ml-2">
-              from last month
-            </span>
-          </div>
+          
         </div>
       </div>
 
