@@ -77,7 +77,7 @@ def submit_assessment(submission: AssessmentSubmission, db: Session = Depends(ge
         status = "failed"
         feedback = f"You scored {total_score}. Please study and try again."
     
-    # answers list into a standard dictionary so JSON can store it
+    # answers list into a standard dictionary so JSON can store it and it is saved to database!!
     new_result = models.AssessmentResult(
         user_id=submission.user_id,
         score=total_score,
@@ -86,11 +86,24 @@ def submit_assessment(submission: AssessmentSubmission, db: Session = Depends(ge
     )
     
     db.add(new_result)
-    
     db.commit()
-    
     db.refresh(new_result)
     
-    print(f"SUCCESS! Saved to database with ID: {new_result.id}")
+    return {"status": "success", "message": "Assessment graded and saved!"}
+
+# THE RESULTS ENDPOINT
+@app.get("/api/results/{user_id}")
+def get_results(user_id: str, db: Session = Depends(get_db)):
     
-    return {"status": "success", "message": "Assessment saved to database!"}
+    # Search the database for the specific user's results
+    result = db.query(models.AssessmentResult).filter(models.AssessmentResult.user_id == user_id).first()
+    
+    if not result:
+        return {"error": "No results found for this user."}
+        
+    return {
+        "user_id": result.user_id,
+        "score": result.score,
+        "status": result.status,
+        "feedback": "Test evaluated successfully based on rubric."
+    }
