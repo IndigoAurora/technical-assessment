@@ -11,7 +11,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5174"], # Kajal's exact React URL
+    allow_origins=["http://localhost:5173"], # Kajal's exact React URL
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -64,13 +64,25 @@ def get_assessment(user_id: str):
 # the POST route!
 @app.post("/api/submit")
 def submit_assessment(submission: AssessmentSubmission, db: Session = Depends(get_db)):
+
+    total_score = 0
+    feedback = "Good effort!"
+
+    total_score = len(submission.answers) * 10 
+    
+    if total_score > 50:
+        status = "passed_to_interview"
+        feedback = f"Excellent work! You scored {total_score}. Moving to interview stage."
+    else:
+        status = "failed"
+        feedback = f"You scored {total_score}. Please study and try again."
     
     # answers list into a standard dictionary so JSON can store it
     new_result = models.AssessmentResult(
         user_id=submission.user_id,
-        score=0,  # We can calculate this later!
+        score=total_score,
         answers=[answer.dict() for answer in submission.answers], 
-        status="submitted"
+        status=status
     )
     
     db.add(new_result)
