@@ -1,8 +1,9 @@
-import { Bell, Search } from "lucide-react";
+import { Search, CalendarDays, ChevronDown } from "lucide-react";
 
 const AdminNavbar = () => {
   return (
-    <header className="bg-white border-b border-slate-200 px-8 py-5 flex items-center justify-between">
+    <header className="bg-white border-b border-slate-100 px-8 h-20 flex items-center justify-between">
+      {/* Left */}
       <div>
         <h2 className="text-2xl font-bold text-[#081B4B]">
           Admin Dashboard
@@ -13,29 +14,36 @@ const AdminNavbar = () => {
         </p>
       </div>
 
+      {/* Right */}
       <div className="flex items-center gap-4">
+        {/* Search */}
         <div className="relative">
           <Search
             size={18}
-            className="absolute left-3 top-3 text-slate-400"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
           />
 
           <input
             type="text"
-            placeholder="Search..."
-            className="pl-10 pr-4 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Search anything..."
+            className="w-80 pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
         </div>
 
-        <button className="relative p-3 rounded-xl border border-slate-300 hover:bg-slate-100">
-          <Bell size={20} />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+        {/* Date */}
+        <button className="flex items-center gap-2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-700 hover:bg-slate-100">
+          <CalendarDays size={18} />
+          June 24, 2026
+          <ChevronDown size={15} />
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
-            A
-          </div>
+        {/* Profile */}
+        <div className="flex items-center gap-3 pl-2">
+          <img
+            src="https://i.pravatar.cc/100?img=12"
+            alt="Admin"
+            className="w-10 h-10 rounded-full object-cover"
+          />
 
           <div>
             <p className="font-semibold text-slate-800">
@@ -43,7 +51,7 @@ const AdminNavbar = () => {
             </p>
 
             <p className="text-xs text-slate-500">
-              Administrator
+              Super Administrator
             </p>
           </div>
         </div>
