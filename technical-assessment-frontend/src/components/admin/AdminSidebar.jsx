@@ -12,6 +12,7 @@ import {
   BarChart3,
   BookOpen,
   ChevronDown,
+  UserCircle2,
 } from "lucide-react";
 
 const AdminSidebar = () => {
@@ -65,25 +66,28 @@ const AdminSidebar = () => {
 
   return (
     <aside className="w-[270px] min-h-screen bg-[#081B4B] text-white flex flex-col justify-between shrink-0 font-sans shadow-xl">
+      {/* Top Section */}
       <div>
-        {/* Logo Header Brand */}
+        {/* Logo */}
         <div className="px-6 py-7 border-b border-blue-900/60 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 flex items-center justify-center font-black tracking-tighter text-base shadow-sm">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 flex items-center justify-center font-black text-lg shadow-md">
             S
           </div>
+
           <div>
-            <h1 className="text-2xl font-bold tracking-wider leading-none">
+            <h1 className="text-2xl font-bold tracking-wide">
               SHNOOR
             </h1>
-            <p className="text-xs text-blue-300 font-medium mt-1">
+
+            <p className="text-xs text-blue-300 mt-1">
               Assessment System
             </p>
           </div>
         </div>
 
-        {/* Main Navigation Menu */}
-        <nav className="flex-1 px-4 py-6">
-          <div className="space-y-1.5">
+        {/* Navigation */}
+        <nav className="px-4 py-6">
+          <div className="space-y-2">
             {menuItems.map((item) => {
               const Icon = item.icon;
 
@@ -92,14 +96,14 @@ const AdminSidebar = () => {
                   key={item.name}
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                       isActive
-                        ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md shadow-blue-900/30"
-                        : "text-blue-100/70 hover:text-white hover:bg-white/5"
+                        ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg"
+                        : "text-blue-100/75 hover:text-white hover:bg-white/5"
                     }`
                   }
                 >
-                  <Icon size={18} className="shrink-0" />
+                  <Icon size={18} />
                   <span>{item.name}</span>
                 </NavLink>
               );
@@ -108,29 +112,38 @@ const AdminSidebar = () => {
         </nav>
       </div>
 
-      {/* Admin Profile & Action Footer Block */}
-      <div className="px-4 py-4 border-t border-blue-900/60 bg-[#06153b]">
-        <div className="flex items-center justify-between bg-[#0B225C]/60 border border-blue-800/30 rounded-xl p-3">
+      {/* Bottom Section */}
+      <div className="px-4 pb-4">
+        {/* Admin Card */}
+        <div className="bg-[#0B225C] border border-blue-800/40 rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img
-              src="https://i.pravatar.cc/100?img=12"
-              alt="Admin Profile"
-              className="w-10 h-10 rounded-full object-cover border border-blue-400/20"
-            />
+            <div className="w-11 h-11 rounded-full bg-blue-500/10 flex items-center justify-center">
+              <UserCircle2
+                size={30}
+                className="text-blue-300"
+              />
+            </div>
+
             <div>
-              <h4 className="font-semibold text-sm text-white leading-none">
+              <h4 className="text-sm font-semibold text-white">
                 Admin
               </h4>
-              <p className="text-[11px] text-blue-300/80 font-medium mt-1">
-                Super Admin
+
+              <p className="text-xs text-blue-300">
+                Administrator
               </p>
             </div>
           </div>
-          <ChevronDown size={16} className="text-blue-300/60 cursor-pointer" />
+
+          <ChevronDown
+            size={16}
+            className="text-blue-300"
+          />
         </div>
 
-        <button className="w-full mt-3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-red-500/10 text-red-300 hover:bg-red-500/20 transition-all duration-150">
-          <LogOut size={15} />
+        {/* Logout */}
+        <button className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-xl bg-red-500/10 text-red-300 hover:bg-red-500/20 transition-all duration-200 font-medium text-sm">
+          <LogOut size={16} />
           Logout
         </button>
       </div>
