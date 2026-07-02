@@ -150,3 +150,33 @@ def get_all_results(db: Session = Depends(get_db)):
         "total_assessments": len(all_results),
         "data": all_results
     }
+
+@app.get("/api/admin/questions")
+def get_all_admin_questions(db: Session = Depends(get_db)):
+    # Pulls all 20 questions from the DB
+    all_questions = db.query(models.Question).all()
+    
+    return {
+        "status": "success",
+        "total_questions": len(all_questions),
+        "data": all_questions
+    }
+
+@app.get("/api/admin/results")
+def get_all_results(db: Session = Depends(get_db)):
+    # Pulls all 5 test submissions from the DB
+    all_results = db.query(models.AssessmentResult).all()
+    
+    # Calculate some quick stats for her top dashboard cards!
+    passed_count = sum(1 for r in all_results if r.status == "passed_to_interview")
+    failed_count = len(all_results) - passed_count
+    
+    return {
+        "status": "success",
+        "stats": {
+            "total_assessments": len(all_results),
+            "passed": passed_count,
+            "failed": failed_count
+        },
+        "data": all_results
+    }
