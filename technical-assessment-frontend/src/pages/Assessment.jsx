@@ -27,7 +27,53 @@ const Assessment = () => {
   const [skippedQuestions, setSkippedQuestions] = useState([]);
   const [showEndModal, setShowEndModal] = useState(false);
 
-  const totalQuestions = 20;
+  //-----START OF NEW CODE BY AKSHAY ON 1 JULY 18:22--------
+  const [questions, setQuestions] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // HOOK 1 : FECTH DATA FROM BACKEND
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/api/assessment/user123")
+      .then((res) => res.json())
+      .then((data) => {
+        setQuestions(data.questions);
+        setIsLoading(false);
+      })
+      .catch((err) => console.error("Failed to fetch:", err));
+  }, []);
+
+  // HOOK 2 : Continuous optimized single interval timer 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          navigate("/submitted");
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [navigate]);
+
+  // 1. Show a quick loading screen while the database is queried
+  if (isLoading) {
+    return <div className="flex items-center justify-center min-h-screen text-xl font-bold text-slate-500">Loading Assessment...</div>;
+  }
+
+  // 2. Pro-Tip safety check: What if your database is empty?
+  if (questions.length === 0) {
+    return <div className="flex items-center justify-center min-h-screen text-xl font-bold text-red-500">Error: No questions found in the database.</div>;
+  }
+
+  const totalQuestions = questions.length; 
+  const currentQData = questions[currentQuestion];
+
+  //----- END OF NEW CODE BY AKSHAY ON 1 JULY 18:26-----
+
+  // (I AM COMMENTING THIS KAJAL) const totalQuestions = 20;
 
   const languages = [
   { label: "JavaScript", value: "javascript" },
@@ -45,21 +91,6 @@ const Assessment = () => {
   { label: "Swift", value: "swift" },
   { label: "SQL", value: "sql" },
 ];
-  // Continuous optimized single interval timer 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          navigate("/submitted");
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [navigate]);
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -115,6 +146,7 @@ const Assessment = () => {
   const answeredCount = Object.keys(answers).filter((k) => answers[k]?.trim()).length;
   const skippedCount = skippedQuestions.length;
   const remainingCount = totalQuestions - answeredCount - skippedCount;
+  
 
   return (
     <div className="flex-1 bg-[#F8FAFC] min-h-screen p-6 w-full overflow-x-hidden">
@@ -268,7 +300,9 @@ const Assessment = () => {
 
           {/* Dynamic Tab Body Content */}
           <div className="p-8 flex-1 overflow-y-auto min-w-0">
-            {activeTab === "problem" && (
+
+            {/* THIS WAS YOUR CODE COMMENTED OUT BY AKSHAY ON JULY 1 18:31  */}
+            {/* {activeTab === "problem" && (
               <div className="space-y-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
@@ -299,6 +333,49 @@ const Assessment = () => {
                   <ul className="text-xs text-slate-500 font-mono space-y-2 bg-slate-50/50 p-4 rounded-xl border border-dashed border-slate-200 overflow-x-auto">
                     <li className="whitespace-nowrap">🔹 1 &lt;= s.length &lt;= 10^5</li>
                     <li className="whitespace-nowrap">🔹 s consists of printable ASCII characters.</li>
+                  </ul>
+                </div>
+              </div>
+            )} */}
+            {/* -----END OF COMMENTED CODE--- */}
+
+            {activeTab === "problem" && (
+              <div className="space-y-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    {/* DYNAMIC TITLE */}
+                    <h2 className="text-2xl font-bold text-slate-800 break-words">{currentQData.title}</h2>
+                    <p className="text-xs text-slate-400 mt-1 font-medium">
+                      {/* DYNAMIC DIFFICULTY & MARKS */}
+                      Difficulty: <span className="text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md font-semibold">{currentQData.difficulty}</span> • {currentQData.marks} Marks
+                    </p>
+                  </div>
+                  <button className="text-slate-400 hover:text-blue-600 transition p-1.5 rounded-lg border border-slate-100 shrink-0">
+                    <Bookmark size={18} />
+                  </button>
+                </div>
+
+                {/* DYNAMIC STATEMENT */}
+                <p className="text-slate-600 text-sm leading-relaxed break-words">
+                  {currentQData.statement}
+                </p>
+
+                <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 overflow-x-auto">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">Example Structure:</span>
+                  <div className="text-sm font-mono text-slate-700 space-y-1 whitespace-nowrap">
+                    {/* DYNAMIC INPUT/OUTPUT */}
+                    <div><span className="text-slate-400">Input:</span> {currentQData.sample_input}</div>
+                    <div><span className="text-slate-400">Output:</span> {currentQData.sample_output}</div>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Constraints:</h4>
+                  <ul className="text-xs text-slate-500 font-mono space-y-2 bg-slate-50/50 p-4 rounded-xl border border-dashed border-slate-200 overflow-x-auto">
+                    {/* DYNAMIC CONSTRAINTS (Maps through your JSON array) */}
+                    {currentQData.constraints.map((constraint, index) => (
+                      <li key={index} className="whitespace-nowrap">🔹 {constraint}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
