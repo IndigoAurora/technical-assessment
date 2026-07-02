@@ -180,3 +180,31 @@ def get_all_results(db: Session = Depends(get_db)):
         },
         "data": all_results
     }
+
+@app.get("/api/admin/dashboard")
+def get_dashboard_stats(db: Session = Depends(get_db)):
+    # 1. Count the actual rows in your database
+    total_questions = db.query(models.Question).count()
+    total_candidates = db.query(models.AssessmentResult).count()
+    
+    # 2. Package it exactly how her frontend expects it
+    return {
+        "total_candidates": total_candidates,
+        "total_assessments": 1, # Hardcoded for now since we only have 1 test type
+        "total_questions": total_questions,
+        "today_candidates": total_candidates, 
+        "today_assessments": 1,
+        "today_questions": total_questions,
+        "violations_today": 0 # We haven't built a proctoring AI yet!
+    }
+
+@app.get("/api/admin/candidates")
+def get_all_candidates(db: Session = Depends(get_db)):
+    # Fetch everyone who took a test
+    all_results = db.query(models.AssessmentResult).all()
+    
+    return {
+        "status": "success",
+        "total_candidates": len(all_results),
+        "data": all_results
+    }
