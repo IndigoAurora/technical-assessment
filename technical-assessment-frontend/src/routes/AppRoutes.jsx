@@ -18,6 +18,14 @@ import AdminResults from "../pages/admin/AdminResults";
 import AdminReports from "../pages/admin/AdminReports";
 import AdminSettings from "../pages/admin/AdminSettings";
 
+import AllCandidates from "../pages/admin/candidates/AllCandidates";
+import CandidateProfile from "../pages/admin/candidates/CandidateProfile";
+import EditCandidate from "../pages/admin/candidates/EditCandidate";
+
+import ResultsList from "../pages/admin/results/ResultsList";
+import ResultDetails from "../pages/admin/results/ResultDetails";
+import CandidateAnswers from "../pages/admin/results/CandidateAnswers";
+
 import Layout from "../components/layout/Layout";
 import AdminLayout from "../components/layout/AdminLayout";
 
@@ -91,7 +99,10 @@ const AppRoutes = () => {
 
       {/* Admin Routes */}
 
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route
+        path="/admin"
+        element={<AdminLayout />}
+      >
         <Route
           index
           element={
@@ -102,10 +113,14 @@ const AppRoutes = () => {
           }
         />
 
+        {/* Dashboard */}
+
         <Route
           path="dashboard"
           element={<AdminDashboard />}
         />
+
+        {/* Candidates */}
 
         <Route
           path="candidates"
@@ -113,24 +128,64 @@ const AppRoutes = () => {
         />
 
         <Route
+          path="candidates/all"
+          element={<AllCandidates />}
+        />
+
+        <Route
+          path="candidates/active"
+          element={<AllCandidates />}
+        />
+
+        <Route
+          path="candidates/completed"
+          element={<AllCandidates />}
+        />
+
+        <Route
+          path="candidates/pending"
+          element={<AllCandidates />}
+        />
+
+        <Route
+          path="candidates/:id"
+          element={<CandidateProfile />}
+        />
+
+        <Route
+          path="candidates/:id/edit"
+          element={<EditCandidate />}
+        />
+
+        {/* Assessments */}
+
+        <Route
           path="assessments"
           element={<AdminAssessments />}
         />
+
+        {/* Questions */}
 
         <Route
           path="questions"
           element={<AdminQuestions />}
         />
 
+        {/* Live Monitoring */}
+
         <Route
           path="live-monitoring"
           element={<AdminLiveMonitoring />}
         />
 
+        {/* Violations */}
+
         <Route
           path="violations"
           element={<AdminViolations />}
         />
+
+        {/* Results */}
 
         <Route
           path="results"
@@ -138,15 +193,46 @@ const AppRoutes = () => {
         />
 
         <Route
+          path="results/all"
+          element={<ResultsList />}
+        />
+
+        <Route
+          path="results/:id"
+          element={<ResultDetails />}
+        />
+
+        <Route
+          path="results/:id/answers"
+          element={<CandidateAnswers />}
+        />
+
+        {/* Reports */}
+
+        <Route
           path="reports"
           element={<AdminReports />}
         />
+
+        {/* Settings */}
 
         <Route
           path="settings"
           element={<AdminSettings />}
         />
       </Route>
+
+      {/* Fallback */}
+
+      <Route
+        path="*"
+        element={
+          <Navigate
+            to="/"
+            replace
+          />
+        }
+      />
     </Routes>
   );
 };

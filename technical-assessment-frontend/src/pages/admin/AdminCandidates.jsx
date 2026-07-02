@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Download,
   ChevronDown,
@@ -18,6 +19,14 @@ import {
 } from "lucide-react";
 
 const CandidatesContent = () => {
+  const navigate = useNavigate();
+
+  // Filter States
+  const [selectedStatus, setSelectedStatus] = useState("");
+  const [selectedAssessment, setSelectedAssessment] = useState("");
+  const [selectedRole, setSelectedRole] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+
   const candidateList = [
     { id: "CAN-00124", name: "Priya Sharma", email: "priya@gmail.com", role: "Frontend Developer", assessment: "Web Development", score: 85, status: "Active", time: "Today, 10:24 AM", initial: "P", color: "bg-purple-100 text-purple-600" },
     { id: "CAN-00123", name: "Rohit Verma", email: "rohit@gmail.com", role: "React Assessment", assessment: "Frontend", score: 78, status: "Completed", time: "Yesterday, 04:35 PM", initial: "R", color: "bg-blue-100 text-blue-600" },
@@ -27,6 +36,49 @@ const CandidatesContent = () => {
     { id: "CAN-00119", name: "Vikram Joshi", email: "vikram@gmail.com", role: "Backend Developer", assessment: "Backend", score: 72, status: "Completed", time: "Jun 22, 2026, 03:10 PM", initial: "V", color: "bg-purple-100 text-purple-600" },
     { id: "CAN-00118", name: "Karan Mehta", email: "karan@gmail.com", role: "Python Assessment", assessment: "Programming", score: 58, status: "Pending", time: "Jun 21, 2026, 01:45 PM", initial: "K", color: "bg-blue-100 text-blue-600" },
   ];
+
+  // Dynamic Dropdown Data
+  const assessments = [
+    ...new Set(
+      candidateList.map((candidate) => candidate.assessment)
+    ),
+  ];
+
+  const roles = [
+    ...new Set(
+      candidateList.map((candidate) => candidate.role)
+    ),
+  ];
+
+  // Filter Logic Implementation
+  let filteredCandidates = candidateList;
+
+  if (selectedStatus) {
+    filteredCandidates = filteredCandidates.filter(
+      (candidate) => candidate.status === selectedStatus
+    );
+  }
+
+  if (selectedAssessment) {
+    filteredCandidates = filteredCandidates.filter(
+      (candidate) => candidate.assessment === selectedAssessment
+    );
+  }
+
+  if (selectedRole) {
+    filteredCandidates = filteredCandidates.filter(
+      (candidate) => candidate.role === selectedRole
+    );
+  }
+
+  if (searchTerm) {
+    filteredCandidates = filteredCandidates.filter(
+      (candidate) =>
+        candidate.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        candidate.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        candidate.assessment.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
 
   return (
     <div className="p-4 pt-1 space-y-3 w-full bg-[#F8FAFC] font-sans antialiased">
@@ -54,75 +106,67 @@ const CandidatesContent = () => {
       {/* Analytics Summary Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-1">
         {/* Total Candidates */}
-        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
+        <div
+          onClick={() => navigate("/admin/candidates/all")}
+          className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm cursor-pointer hover:shadow-md hover:border-blue-300 transition-all"
+        >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">
-                248
-              </h2>
-              <p className="text-sm font-semibold text-slate-800 mt-1">
-                Total Candidates
-              </p>
+              <h2 className="text-3xl font-bold text-slate-900">248</h2>
+              <p className="text-sm font-semibold text-slate-800 mt-1">Total Candidates</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
               <Users size={22} className="text-blue-600" />
             </div>
           </div>
-         
         </div>
 
         {/* Active Candidates */}
-        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
+        <div
+          onClick={() => navigate("/admin/candidates/active")}
+          className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm cursor-pointer hover:shadow-lg hover:-translate-y-1 hover:border-emerald-400 transition-all duration-300"
+        >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">
-                164
-              </h2>
-              <p className="text-sm font-semibold text-slate-800 mt-1">
-                Active Candidates
-              </p>
+              <h2 className="text-3xl font-bold text-slate-900">164</h2>
+              <p className="text-sm font-semibold text-slate-800 mt-1">Active Candidates</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center">
               <CheckCircle size={22} className="text-emerald-600" />
             </div>
           </div>
-         
         </div>
 
         {/* Completed Assessments */}
-        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
+        <div
+          onClick={() => navigate("/admin/candidates/completed")}
+          className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm cursor-pointer hover:shadow-lg hover:-translate-y-1 hover:border-purple-400 transition-all duration-300"
+        >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">
-                84
-              </h2>
-              <p className="text-sm font-semibold text-slate-800 mt-1">
-                Completed Assessments
-              </p>
+              <h2 className="text-3xl font-bold text-slate-900">84</h2>
+              <p className="text-sm font-semibold text-slate-800 mt-1">Completed Assessments</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center">
               <Award size={22} className="text-purple-600" />
             </div>
           </div>
-         
         </div>
 
         {/* Pending Assessments */}
-        <div className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm">
+        <div
+          onClick={() => navigate("/admin/candidates/pending")}
+          className="bg-white rounded-xl px-5 py-4 border border-slate-200 shadow-sm cursor-pointer hover:shadow-lg hover:-translate-y-1 hover:border-orange-400 transition-all duration-300"
+        >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">
-                32
-              </h2>
-              <p className="text-sm font-semibold text-slate-800 mt-1">
-                Pending Assessments
-              </p>
+              <h2 className="text-3xl font-bold text-slate-900">32</h2>
+              <p className="text-sm font-semibold text-slate-800 mt-1">Pending Assessments</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
               <Clock size={22} className="text-orange-500" />
             </div>
           </div>
-          
         </div>
       </div>
 
@@ -132,24 +176,50 @@ const CandidatesContent = () => {
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, email or assessment..."
             className="w-full pl-8 pr-3 py-1.5 bg-slate-50/50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:bg-white placeholder-slate-400 text-slate-700 font-medium"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-between gap-4 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50">
-            <span>All Status</span>
-            <ChevronDown size={12} className="text-slate-400" />
-          </div>
-          <div className="flex items-center justify-between gap-4 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50">
-            <span>All Assessments</span>
-            <ChevronDown size={12} className="text-slate-400" />
-          </div>
-          <div className="flex items-center justify-between gap-4 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50">
-            <span>All Roles</span>
-            <ChevronDown size={12} className="text-slate-400" />
-          </div>
+          <select
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-700 font-medium cursor-pointer hover:bg-slate-50 focus:outline-none"
+          >
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+            <option value="Pending">Pending</option>
+          </select>
+
+          <select
+            value={selectedAssessment}
+            onChange={(e) => setSelectedAssessment(e.target.value)}
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-700 font-medium cursor-pointer hover:bg-slate-50 focus:outline-none"
+          >
+            <option value="">All Assessments</option>
+            {assessments.map((assessment) => (
+              <option key={assessment} value={assessment}>
+                {assessment}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={selectedRole}
+            onChange={(e) => setSelectedRole(e.target.value)}
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-700 font-medium cursor-pointer hover:bg-slate-50 focus:outline-none"
+          >
+            <option value="">All Roles</option>
+            {roles.map((role) => (
+              <option key={role} value={role}>
+                {role}
+              </option>
+            ))}
+          </select>
 
           <div className="h-5 w-px bg-slate-200/60 mx-0.5"></div>
 
@@ -157,7 +227,16 @@ const CandidatesContent = () => {
             <Filter size={12} className="text-slate-400" />
             Filter
           </button>
-          <button className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 px-1 py-1.5">
+          
+          <button
+            onClick={() => {
+              setSelectedStatus("");
+              setSelectedAssessment("");
+              setSelectedRole("");
+              setSearchTerm("");
+            }}
+            className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 px-1 py-1.5"
+          >
             <RotateCcw size={12} />
             Reset
           </button>
@@ -184,7 +263,7 @@ const CandidatesContent = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100/70">
-              {candidateList.map((cand, i) => (
+              {filteredCandidates.map((cand, i) => (
                 <tr key={i} className="hover:bg-slate-50/40 transition-colors">
                   <td className="py-2.5 px-4">
                     <div className="flex items-center gap-2.5">
@@ -229,10 +308,16 @@ const CandidatesContent = () => {
                   </td>
                   <td className="py-2.5 px-4 text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <button className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs">
+                      <button
+                        onClick={() => navigate(`/admin/candidates/${cand.id}`)}
+                        className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs"
+                      >
                         <Eye size={12} />
                       </button>
-                      <button className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs">
+                      <button
+                        onClick={() => navigate(`/admin/candidates/${cand.id}/edit`)}
+                        className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs"
+                      >
                         <Edit2 size={12} />
                       </button>
                       <button className="p-1 text-slate-900 hover:text-black transition">
@@ -248,7 +333,10 @@ const CandidatesContent = () => {
 
         {/* Dynamic Pagination Controls Row */}
         <div className="px-4 py-3 bg-white border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
-          <p>Showing 1 to 10 of 248 candidates</p>
+          <p>
+            Showing 1 to {filteredCandidates.length} of{" "}
+            {filteredCandidates.length} candidates
+          </p>
           
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-0.5">
