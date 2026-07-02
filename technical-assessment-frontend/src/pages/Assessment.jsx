@@ -48,7 +48,7 @@ const Assessment = () => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          navigate("/submitted");
+          submitToDatabase();
           return 0;
         }
         return prev - 1;
@@ -69,6 +69,42 @@ const Assessment = () => {
   }
 
   const totalQuestions = questions.length; 
+  //------------2 JULY 14:15 BY AKSHAY-----------------
+  const submitToDatabase = async () => {
+    // 1. Format the answers to match your Python Pydantic model
+    const formattedAnswers = Object.keys(answers).map((qIndex) => {
+      return {
+        question_id: questions[qIndex].id, // Grabs the real ID (e.g., "q4")
+        code: answers[qIndex],             // Grabs the code they typed
+      };
+    });
+
+    const payload = {
+      user_id: "user123", // We can make this dynamic later!
+      answers: formattedAnswers,
+    };
+
+    try {
+      // 2. Send the POST request to your FastAPI server
+      const response = await fetch("http://127.0.0.1:8000/api/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        console.log("Successfully saved to database!");
+        navigate("/submitted"); // Move to the success page only AFTER saving
+      } else {
+        console.error("Failed to submit to backend");
+      }
+    } catch (error) {
+      console.error("Network error:", error);
+    }
+  };
+  //------------END OF CODE -----------------------------
   const currentQData = questions[currentQuestion];
 
   //----- END OF NEW CODE BY AKSHAY ON 1 JULY 18:26-----
@@ -113,7 +149,7 @@ const Assessment = () => {
     if (currentQuestion < totalQuestions - 1) {
       setCurrentQuestion((prev) => prev + 1);
     } else {
-      navigate("/submitted");
+      submitToDatabase();
     }
   };
 
@@ -523,7 +559,7 @@ const Assessment = () => {
                 Cancel, Keep Coding
               </button>
               <button
-                onClick={() => navigate("/submitted")}
+                onClick={submitToDatabase}
                 className="px-5 py-2 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl shadow-sm transition text-sm whitespace-nowrap"
               >
                 Yes, Submit Test
