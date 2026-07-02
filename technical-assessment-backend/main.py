@@ -134,3 +134,19 @@ def create_question(question: QuestionCreate, db: Session = Depends(get_db)):
     db.refresh(new_question)
     
     return {"status": "success", "message": f"Question '{question.title}' added to database!"}
+
+# --- ADMIN DASHBOARD ROUTES ---
+
+@app.get("/api/admin/results")
+def get_all_results(db: Session = Depends(get_db)):
+    # Fetch every single completed assessment from the database
+    all_results = db.query(models.AssessmentResult).all()
+    
+    if not all_results:
+        return {"message": "No candidates have taken the assessment yet.", "data": []}
+        
+    return {
+        "status": "success",
+        "total_assessments": len(all_results),
+        "data": all_results
+    }
