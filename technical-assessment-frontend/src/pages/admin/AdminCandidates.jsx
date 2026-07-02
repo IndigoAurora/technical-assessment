@@ -14,8 +14,6 @@ import {
   Eye,
   Edit2,
   MoreVertical,
-  ChevronLeft,
-  ChevronRight
 } from "lucide-react";
 
 const CandidatesContent = () => {
@@ -326,34 +324,7 @@ const CandidatesContent = () => {
           </table>
         </div>
 
-        {/* Dynamic Pagination Controls Row */}
-        <div className="px-4 py-3 bg-white border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
-          <p>
-            Showing 1 to {filteredCandidates.length} of{" "}
-            {filteredCandidates.length} candidates
-          </p>
-          
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-0.5">
-              <button className="p-1 rounded-md text-slate-300 hover:text-slate-500 transition">
-                <ChevronLeft size={13} />
-              </button>
-              <button className="w-5 h-5 rounded-md bg-blue-600 text-white font-bold flex items-center justify-center text-[10px]">1</button>
-              <button className="w-5 h-5 rounded-md text-slate-600 hover:bg-slate-50 font-semibold flex items-center justify-center text-[10px]">2</button>
-              <button className="w-5 h-5 rounded-md text-slate-600 hover:bg-slate-50 font-semibold flex items-center justify-center text-[10px]">3</button>
-              <span className="px-1 text-[9px] tracking-widest text-slate-300">...</span>
-              <button className="w-5 h-5 rounded-md text-slate-600 hover:bg-slate-50 font-semibold flex items-center justify-center text-[10px]">25</button>
-              <button className="p-1 rounded-md text-slate-400 hover:text-slate-600 transition">
-                <ChevronRight size={13} />
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 rounded-lg font-semibold text-slate-600 cursor-pointer hover:bg-slate-50 text-[11px]">
-              <span>10 / page</span>
-              <ChevronDown size={11} className="text-slate-400" />
-            </div>
-          </div>
-        </div>
+       
       </div>
     </div>
   );
