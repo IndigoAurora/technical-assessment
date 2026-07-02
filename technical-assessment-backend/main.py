@@ -20,6 +20,18 @@ app.add_middleware(
 models.Base.metadata.create_all(bind=engine)# this build the tables from models.py
 
 """PYDANTIC MODELS!!!"""
+
+class QuestionCreate(BaseModel):
+    id: str
+    title: str
+    type: str
+    difficulty: str
+    marks: int
+    statement: str
+    constraints: List[str]
+    sample_input: str
+    sample_output: str
+
 class Answer(BaseModel):
     question_id: str
     answer: Optional[str] = None #multiple choice
@@ -38,27 +50,18 @@ def read_root():
 
 # candidate fetches their assessment
 @app.get("/api/assessment/{user_id}")
-def get_assessment(user_id: str):
+def get_assessment(user_id: str, db: Session = Depends(get_db)):
+
+    db_questions = db.query(models.Question).all()
+
     return {
         "user_id": user_id,
         "assessment_metadata": {
             "duration": 90,
-            "total_questions": 1,
+            "total_questions": len(db_questions),
             "passing_score": 70
         },
-        "questions": [
-            {
-                "id": "q1",
-                "title": "Reverse a String",
-                "type": "coding",
-                "difficulty": "Medium",
-                "marks": 10,
-                "statement": "Write a function that reverses a given string.",
-                "constraints": ["String length <= 10^5", "String contains only alphanumeric characters."],
-                "sample_input": "'hello'",
-                "sample_output": "'olleh'"
-            }
-        ]
+        "questions": db_questions
     }
 
 # the POST route!
@@ -107,3 +110,27 @@ def get_results(user_id: str, db: Session = Depends(get_db)):
         "status": result.status,
         "feedback": "Test evaluated successfully based on rubric."
     }
+
+# 1 JULY 17:50 THE ADMIN ENDPOINT - For adding new questions to the database
+@app.post("/api/admin/questions")
+def create_question(question: QuestionCreate, db: Session = Depends(get_db)):
+    
+    # Package the incoming data into our SQLAlchemy blueprint
+    new_question = models.Question(
+        id=question.id,
+        title=question.title,
+        type=question.type,
+        difficulty=question.difficulty,
+        marks=question.marks,
+        statement=question.statement,
+        constraints=question.constraints,
+        sample_input=question.sample_input,
+        sample_output=question.sample_output
+    )
+    
+    # Save it to the database
+    db.add(new_question)
+    db.commit()
+    db.refresh(new_question)
+    
+    return {"status": "success", "message": f"Question '{question.title}' added to database!"}
