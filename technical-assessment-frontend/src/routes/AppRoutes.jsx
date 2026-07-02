@@ -18,13 +18,19 @@ import AdminResults from "../pages/admin/AdminResults";
 import AdminReports from "../pages/admin/AdminReports";
 import AdminSettings from "../pages/admin/AdminSettings";
 
+/* Candidates */
 import AllCandidates from "../pages/admin/candidates/AllCandidates";
 import CandidateProfile from "../pages/admin/candidates/CandidateProfile";
 import EditCandidate from "../pages/admin/candidates/EditCandidate";
 
-import ResultsList from "../pages/admin/results/ResultsList";
+/* Results */
 import ResultDetails from "../pages/admin/results/ResultDetails";
 import CandidateAnswers from "../pages/admin/results/CandidateAnswers";
+
+/* Questions */
+import QuestionDetails from "../pages/admin/questions/QuestionDetails";
+import EditQuestion from "../pages/admin/questions/EditQuestion";
+import CreateQuestion from "../pages/admin/questions/CreateQuestion";
 
 import Layout from "../components/layout/Layout";
 import AdminLayout from "../components/layout/AdminLayout";
@@ -32,7 +38,9 @@ import AdminLayout from "../components/layout/AdminLayout";
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* Candidate Routes */}
+      {/* =========================
+          Candidate Routes
+      ========================= */}
 
       <Route
         path="/"
@@ -97,7 +105,9 @@ const AppRoutes = () => {
         }
       />
 
-      {/* Admin Routes */}
+      {/* =========================
+          Admin Routes
+      ========================= */}
 
       <Route
         path="/admin"
@@ -120,7 +130,9 @@ const AppRoutes = () => {
           element={<AdminDashboard />}
         />
 
-        {/* Candidates */}
+        {/* =========================
+            Candidates
+        ========================= */}
 
         <Route
           path="candidates"
@@ -157,44 +169,64 @@ const AppRoutes = () => {
           element={<EditCandidate />}
         />
 
-        {/* Assessments */}
+        {/* =========================
+            Assessments
+        ========================= */}
 
         <Route
           path="assessments"
           element={<AdminAssessments />}
         />
 
-        {/* Questions */}
+        {/* =========================
+            Questions
+        ========================= */}
 
         <Route
           path="questions"
           element={<AdminQuestions />}
         />
 
-        {/* Live Monitoring */}
+        <Route
+          path="questions/create"
+          element={<CreateQuestion />}
+        />
+
+        <Route
+          path="questions/:id"
+          element={<QuestionDetails />}
+        />
+
+        <Route
+          path="questions/:id/edit"
+          element={<EditQuestion />}
+        />
+
+        {/* =========================
+            Live Monitoring
+        ========================= */}
 
         <Route
           path="live-monitoring"
           element={<AdminLiveMonitoring />}
         />
 
-        {/* Violations */}
+        {/* =========================
+            Violations
+        ========================= */}
 
         <Route
           path="violations"
           element={<AdminViolations />}
         />
 
-        {/* Results */}
+        {/* =========================
+            Results
+        ========================= */}
 
         <Route
           path="results"
           element={<AdminResults />}
-        />
-
-        <Route
-          path="results/all"
-          element={<ResultsList />}
         />
 
         <Route
@@ -207,14 +239,18 @@ const AppRoutes = () => {
           element={<CandidateAnswers />}
         />
 
-        {/* Reports */}
+        {/* =========================
+            Reports
+        ========================= */}
 
         <Route
           path="reports"
           element={<AdminReports />}
         />
 
-        {/* Settings */}
+        {/* =========================
+            Settings
+        ========================= */}
 
         <Route
           path="settings"
@@ -222,7 +258,9 @@ const AppRoutes = () => {
         />
       </Route>
 
-      {/* Fallback */}
+      {/* =========================
+          Fallback Route
+      ========================= */}
 
       <Route
         path="*"

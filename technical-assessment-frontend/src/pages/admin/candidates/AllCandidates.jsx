@@ -23,34 +23,8 @@ const AllCandidates = () => {
   const [selectedRole, setSelectedRole] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
 
-  const candidateList = [
-    {
-      id: "1",
-      candidateId: "CAN-00124",
-      name: "Priya Sharma",
-      email: "priya@gmail.com",
-      role: "Frontend Developer",
-      assessment: "Web Development",
-      score: 85,
-      status: "Active",
-      time: "Today, 10:24 AM",
-      initial: "P",
-      color: "bg-purple-100 text-purple-600",
-    },
-    {
-      id: "2",
-      candidateId: "CAN-00125",
-      name: "Rohit Verma",
-      email: "rohit@gmail.com",
-      role: "Backend Developer",
-      assessment: "Python Assessment",
-      score: 78,
-      status: "Completed",
-      time: "Yesterday, 04:35 PM",
-      initial: "R",
-      color: "bg-blue-100 text-blue-600",
-    },
-  ];
+  // TODO: Fetch data from backend
+  const candidateList = [];
 
   const assessments = [
     ...new Set(
@@ -151,7 +125,12 @@ const AllCandidates = () => {
             <ChevronDown size={11} />
           </button>
 
-          <button className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition">
+          <button
+            onClick={() =>
+              navigate("/admin/candidates/create")
+            }
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition"
+          >
             <Plus size={14} />
             Add Candidate
           </button>
@@ -262,105 +241,113 @@ const AllCandidates = () => {
             </thead>
 
             <tbody className="divide-y divide-slate-100">
-              {filteredCandidates.map((cand) => (
-                <tr
-                  key={cand.id}
-                  className="hover:bg-slate-50 transition"
-                >
-                  <td className="py-2.5 px-4">
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold ${cand.color}`}
-                      >
-                        {cand.initial}
-                      </div>
-
-                      <div>
-                        <p className="font-semibold text-slate-800">
-                          {cand.name}
-                        </p>
-
-                        <p className="text-[10px] text-slate-400">
-                          ID: {cand.candidateId}
-                        </p>
-                      </div>
-                    </div>
-                  </td>
-
-                  <td className="py-2.5 px-4 text-slate-500">
-                    {cand.email}
-                  </td>
-
-                  <td className="py-2.5 px-4">
-                    <p className="font-semibold text-slate-800">
-                      {cand.role}
-                    </p>
-
-                    <p className="text-[10px] text-slate-400">
-                      {cand.assessment}
-                    </p>
-                  </td>
-
-                  <td className="py-2.5 px-4">
-                    <div className="flex items-center gap-2 max-w-[100px]">
-                      <span className="font-bold text-slate-700">
-                        {cand.score}%
-                      </span>
-
-                      <div className="w-full h-1 bg-slate-100 rounded-full">
-                        <div
-                          className="h-full bg-blue-500 rounded-full"
-                          style={{
-                            width: `${cand.score}%`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </td>
-
-                  <td className="py-2.5 px-4">
-                    <span
-                      className={`font-semibold px-2 py-0.5 rounded text-[10px] ${
-                        cand.status === "Active"
-                          ? "bg-emerald-50 text-emerald-600"
-                          : "bg-blue-50 text-blue-600"
-                      }`}
-                    >
-                      {cand.status}
-                    </span>
-                  </td>
-
-                  <td className="py-2.5 px-4 text-slate-500">
-                    {cand.time}
-                  </td>
-
-                  <td className="py-2.5 px-4">
-                    <div className="flex items-center justify-end gap-1">
-                      <button
-                        onClick={() =>
-                          navigate(`/admin/candidates/${cand.id}`)
-                        }
-                        className="p-1 border border-slate-200 bg-slate-50 rounded-md hover:bg-slate-100 transition"
-                      >
-                        <Eye size={12} />
-                      </button>
-
-                      <button
-                        onClick={() =>
-                          navigate(`/admin/candidates/${cand.id}/edit`)
-                        }
-                        className="p-1 border border-slate-200 bg-slate-50 rounded-md hover:bg-slate-100 transition"
-                      >
-                        <Edit2 size={12} />
-                      </button>
-
-                      <button className="p-1 hover:bg-slate-50 rounded-md">
-                        <MoreVertical size={13} />
-                      </button>
-                    </div>
+              {filteredCandidates.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="py-8 text-center font-medium text-slate-400">
+                    No records found
                   </td>
                 </tr>
-              ))}
+              ) : (
+                filteredCandidates.map((cand) => (
+                  <tr
+                    key={cand.id}
+                    className="hover:bg-slate-50 transition"
+                  >
+                    <td className="py-2.5 px-4">
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold ${cand.color}`}
+                        >
+                          {cand.initial}
+                        </div>
+
+                        <div>
+                          <p className="font-semibold text-slate-800">
+                            {cand.name}
+                          </p>
+
+                          <p className="text-[10px] text-slate-400">
+                            ID: {cand.candidateId}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td className="py-2.5 px-4 text-slate-500">
+                      {cand.email}
+                    </td>
+
+                    <td className="py-2.5 px-4">
+                      <p className="font-semibold text-slate-800">
+                        {cand.role}
+                      </p>
+
+                      <p className="text-[10px] text-slate-400">
+                        {cand.assessment}
+                      </p>
+                    </td>
+
+                    <td className="py-2.5 px-4">
+                      <div className="flex items-center gap-2 max-w-[100px]">
+                        <span className="font-bold text-slate-700">
+                          {cand.score}%
+                        </span>
+
+                        <div className="w-full h-1 bg-slate-100 rounded-full">
+                          <div
+                            className="h-full bg-blue-500 rounded-full"
+                            style={{
+                              width: `${cand.score}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </td>
+
+                    <td className="py-2.5 px-4">
+                      <span
+                        className={`font-semibold px-2 py-0.5 rounded text-[10px] ${
+                          cand.status === "Active"
+                            ? "bg-emerald-50 text-emerald-600"
+                            : "bg-blue-50 text-blue-600"
+                        }`}
+                      >
+                        {cand.status}
+                      </span>
+                    </td>
+
+                    <td className="py-2.5 px-4 text-slate-500">
+                      {cand.time}
+                    </td>
+
+                    <td className="py-2.5 px-4">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() =>
+                            navigate(`/admin/candidates/${cand.id}`)
+                          }
+                          className="p-1 border border-slate-200 bg-slate-50 rounded-md hover:bg-slate-100 transition"
+                        >
+                          <Eye size={12} />
+                        </button>
+
+                        <button
+                          onClick={() =>
+                            navigate(`/admin/candidates/${cand.id}/edit`)
+                          }
+                          className="p-1 border border-slate-200 bg-slate-50 rounded-md hover:bg-slate-100 transition"
+                        >
+                          <Edit2 size={12} />
+                        </button>
+
+                        <button className="p-1 hover:bg-slate-50 rounded-md">
+                          <MoreVertical size={13} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
@@ -368,22 +355,13 @@ const AllCandidates = () => {
         {/* Footer */}
         <div className="px-4 py-3 bg-white border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
           <p>
-            Showing 1 to {filteredCandidates.length} of{" "}
-            {filteredCandidates.length} candidates
+            {filteredCandidates.length === 0
+              ? "No candidates available"
+              : `Showing 1 to ${filteredCandidates.length} of ${filteredCandidates.length} candidates`}
           </p>
 
           <div className="flex items-center gap-2">
-            <button className="p-1 hover:bg-slate-50 rounded-md">
-              <ChevronLeft size={13} />
-            </button>
-
-            <button className="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px]">
-              1
-            </button>
-
-            <button className="p-1 hover:bg-slate-50 rounded-md">
-              <ChevronRight size={13} />
-            </button>
+            {/* Fake pagination elements removed */}
           </div>
         </div>
       </div>

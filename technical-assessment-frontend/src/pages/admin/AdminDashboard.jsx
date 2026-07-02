@@ -13,44 +13,8 @@ import {
 } from "lucide-react";
 
 const AdminDashboard = () => {
-  const recentCandidates = [
-    {
-      id: 1,
-      name: "Priya Sharma",
-      email: "priya@gmail.com",
-      date: "24 Jun 2026",
-      status: "Active",
-      initial: "P",
-      initialBg: "bg-purple-100 text-purple-600",
-    },
-    {
-      id: 2,
-      name: "Rohit Verma",
-      email: "rohit@gmail.com",
-      date: "24 Jun 2026",
-      status: "Active",
-      initial: "R",
-      initialBg: "bg-blue-100 text-blue-600",
-    },
-    {
-      id: 3,
-      name: "Sneha Patel",
-      email: "sneha@gmail.com",
-      date: "23 Jun 2026",
-      status: "Active",
-      initial: "S",
-      initialBg: "bg-orange-100 text-orange-600",
-    },
-    {
-      id: 4,
-      name: "Amit Kumar",
-      email: "amit@gmail.com",
-      date: "23 Jun 2026",
-      status: "Active",
-      initial: "A",
-      initialBg: "bg-emerald-100 text-emerald-600",
-    },
-  ];
+  // TODO: Fetch data from backend
+  const recentCandidates = [];
 
   return (
     <div className="flex-1 bg-[#F8FAFC] px-8 pt-3 pb-6">
@@ -74,13 +38,13 @@ const AdminDashboard = () => {
                 <Users className="text-blue-600" size={22} />
               </div>
               <div className="text-[11px] font-bold text-blue-600 flex items-center gap-1 mt-1">
-                <span className="text-sm font-normal">↑</span> 12 added today
+                <span className="text-sm font-normal">↑</span> -- added today
               </div>
             </div>
             <p className="text-sm font-semibold text-slate-800 mt-4">
               Total Candidates
             </p>
-            <h2 className="text-3xl font-black text-slate-800 mt-1">1,248</h2>
+            <h2 className="text-3xl font-black text-slate-800 mt-1">--</h2>
           </div>
           <button className="mt-6 w-full py-2.5 rounded-xl border border-blue-50 text-xs font-bold text-blue-600 hover:bg-blue-50/50 transition flex items-center justify-center gap-1">
             View Candidates <ArrowRight size={14} />
@@ -95,13 +59,13 @@ const AdminDashboard = () => {
                 <FileText className="text-emerald-600" size={22} />
               </div>
               <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1.5 mt-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> 8 active assessments
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> -- active assessments
               </div>
             </div>
             <p className="text-base font-semibold text-slate-900 mt-4">
               Total Assessments
             </p>
-            <h2 className="text-3xl font-black text-slate-800 mt-1">342</h2>
+            <h2 className="text-3xl font-black text-slate-800 mt-1">--</h2>
           </div>
           <button className="mt-6 w-full py-2.5 rounded-xl border border-emerald-50 text-xs font-bold text-emerald-600 hover:bg-emerald-50/50 transition flex items-center justify-center gap-1">
             View Assessments <ArrowRight size={14} />
@@ -116,13 +80,13 @@ const AdminDashboard = () => {
                 <BookOpen className="text-purple-600" size={22} />
               </div>
               <div className="text-[11px] font-bold text-purple-600 flex items-center gap-1 mt-1">
-                <span className="text-sm font-normal">↑</span> 26 added today
+                <span className="text-sm font-normal">↑</span> -- added today
               </div>
             </div>
             <p className="text-base font-semibold text-slate-900 mt-4">
               Total Questions
             </p>
-            <h2 className="text-3xl font-black text-slate-800 mt-1">1,856</h2>
+            <h2 className="text-3xl font-black text-slate-800 mt-1">--</h2>
           </div>
           <button className="mt-6 w-full py-2.5 rounded-xl border border-purple-50 text-xs font-bold text-purple-600 hover:bg-purple-50/50 transition flex items-center justify-center gap-1">
             View Questions <ArrowRight size={14} />
@@ -140,28 +104,28 @@ const AdminDashboard = () => {
                 <Users size={14} className="opacity-60" />
                 <span>Candidates Added</span>
               </div>
-              <span className="font-bold text-white text-sm">12</span>
+              <span className="font-bold text-white text-sm">--</span>
             </div>
             <div className="flex justify-between items-center text-slate-300">
               <div className="flex items-center gap-2">
                 <FileText size={14} className="opacity-60" />
                 <span>Assessments Created</span>
               </div>
-              <span className="font-bold text-white text-sm">4</span>
+              <span className="font-bold text-white text-sm">--</span>
             </div>
             <div className="flex justify-between items-center text-slate-300">
               <div className="flex items-center gap-2">
                 <BookOpen size={14} className="opacity-60" />
                 <span>Questions Added</span>
               </div>
-              <span className="font-bold text-white text-sm">26</span>
+              <span className="font-bold text-white text-sm">--</span>
             </div>
             <div className="flex justify-between items-center text-slate-300">
               <div className="flex items-center gap-2">
                 <ShieldAlert size={14} className="opacity-60" />
                 <span>Violations Detected</span>
               </div>
-              <span className="font-bold text-white text-sm">3</span>
+              <span className="font-bold text-white text-sm">--</span>
             </div>
           </div>
         </div>
@@ -182,54 +146,60 @@ const AdminDashboard = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-[#F8FAFC] text-slate-400 text-[10px] font-bold uppercase tracking-wider border-b border-slate-50">
-                  <tr>
-                    <th className="py-3 px-6">Candidate</th>
-                    <th className="py-3 px-4">Email</th>
-                    <th className="py-3 px-4">Added On</th>
-                    <th className="py-3 px-4">Status</th>
-                    <th className="py-3 px-6 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100/60">
-                  {recentCandidates.map((candidate) => (
-                    <tr key={candidate.id} className="hover:bg-slate-50/40 transition-colors">
-                      <td className="py-3.5 px-6">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shadow-2xs ${candidate.initialBg}`}>
-                            {candidate.initial}
-                          </div>
-                          <div>
-                            <p className="font-bold text-slate-800 text-xs">
-                              {candidate.name}
-                            </p>
-                            <p className="text-[10px] text-slate-400 font-medium mt-0.5">
-                              Candidate
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-4 text-slate-500 font-medium">
-                        {candidate.email}
-                      </td>
-                      <td className="py-3.5 px-4 text-slate-500 font-medium">
-                        {candidate.date}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className="bg-emerald-50 text-emerald-600 font-bold px-2.5 py-1 rounded-md text-[10px]">
-                          {candidate.status}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-6 text-right">
-                        <button className="text-slate-400 hover:text-slate-600 transition">
-                          <MoreVertical size={14} />
-                        </button>
-                      </td>
+              {recentCandidates.length === 0 ? (
+                <div className="text-center p-6 text-xs text-slate-500 font-medium">
+                  No records found
+                </div>
+              ) : (
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#F8FAFC] text-slate-400 text-[10px] font-bold uppercase tracking-wider border-b border-slate-50">
+                    <tr>
+                      <th className="py-3 px-6">Candidate</th>
+                      <th className="py-3 px-4">Email</th>
+                      <th className="py-3 px-4">Added On</th>
+                      <th className="py-3 px-4">Status</th>
+                      <th className="py-3 px-6 text-right">Actions</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100/60">
+                    {recentCandidates.map((candidate) => (
+                      <tr key={candidate.id} className="hover:bg-slate-50/40 transition-colors">
+                        <td className="py-3.5 px-6">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shadow-2xs ${candidate.initialBg}`}>
+                              {candidate.initial}
+                            </div>
+                            <div>
+                              <p className="font-bold text-slate-800 text-xs">
+                                {candidate.name}
+                              </p>
+                              <p className="text-[10px] text-slate-400 font-medium mt-0.5">
+                                Candidate
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-500 font-medium">
+                          {candidate.email}
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-500 font-medium">
+                          {candidate.date}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className="bg-emerald-50 text-emerald-600 font-bold px-2.5 py-1 rounded-md text-[10px]">
+                            {candidate.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-6 text-right">
+                          <button className="text-slate-400 hover:text-slate-600 transition">
+                            <MoreVertical size={14} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
             </div>
           </div>
         </div>
@@ -339,7 +309,7 @@ const AdminDashboard = () => {
               <Users size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">24</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
               <p className="text-sm font-semibold text-slate-900 mt-1">Active Candidates</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Candidates currently in the system</p>
             </div>
@@ -351,7 +321,7 @@ const AdminDashboard = () => {
               <FileText size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">8</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
               <p className="text-[11px] font-bold text-slate-700 mt-1">Active Assessments</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Assessments currently running</p>
             </div>
@@ -363,7 +333,7 @@ const AdminDashboard = () => {
               <BookOpen size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">120</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
               <p className="text-[11px] font-bold text-slate-700 mt-1">Question Bank</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Total questions in bank</p>
             </div>
@@ -375,7 +345,7 @@ const AdminDashboard = () => {
               <ShieldAlert size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">3</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
               <p className="text-[11px] font-bold text-slate-700 mt-1">Violations Today</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Alerts detected today</p>
             </div>

@@ -33,7 +33,7 @@ const EditCandidate = () => {
   const handleSave = () => {
     alert("Candidate updated successfully!");
 
-    // Later:
+    // Later integration:
     // axios.put(`/admin/candidates/${id}`, candidate)
 
     navigate(`/admin/candidates/${id}`);
@@ -42,7 +42,6 @@ const EditCandidate = () => {
   return (
     <div className="p-4 space-y-4 bg-[#F8FAFC] min-h-screen">
       {/* Header */}
-
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -56,7 +55,6 @@ const EditCandidate = () => {
             <h1 className="text-3xl font-bold text-slate-900">
               Edit Candidate
             </h1>
-
             <p className="text-slate-500 text-sm">
               Update candidate information
             </p>
@@ -65,22 +63,18 @@ const EditCandidate = () => {
       </div>
 
       {/* Form */}
-
       <div className="bg-white rounded-2xl border border-slate-200 p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Name */}
-
           <div>
             <label className="text-sm font-semibold text-slate-700 mb-2 block">
               Full Name
             </label>
-
             <div className="relative">
               <User
                 size={16}
                 className="absolute left-3 top-3 text-slate-400"
               />
-
               <input
                 type="text"
                 name="name"
@@ -92,18 +86,15 @@ const EditCandidate = () => {
           </div>
 
           {/* Email */}
-
           <div>
             <label className="text-sm font-semibold text-slate-700 mb-2 block">
               Email Address
             </label>
-
             <div className="relative">
               <Mail
                 size={16}
                 className="absolute left-3 top-3 text-slate-400"
               />
-
               <input
                 type="email"
                 name="email"
@@ -115,18 +106,15 @@ const EditCandidate = () => {
           </div>
 
           {/* Phone */}
-
           <div>
             <label className="text-sm font-semibold text-slate-700 mb-2 block">
               Phone Number
             </label>
-
             <div className="relative">
               <Phone
                 size={16}
                 className="absolute left-3 top-3 text-slate-400"
               />
-
               <input
                 type="text"
                 name="phone"
@@ -138,18 +126,15 @@ const EditCandidate = () => {
           </div>
 
           {/* Role */}
-
           <div>
             <label className="text-sm font-semibold text-slate-700 mb-2 block">
               Role
             </label>
-
             <div className="relative">
               <Briefcase
                 size={16}
                 className="absolute left-3 top-3 text-slate-400"
               />
-
               <input
                 type="text"
                 name="role"
@@ -161,18 +146,15 @@ const EditCandidate = () => {
           </div>
 
           {/* Assessment */}
-
           <div>
             <label className="text-sm font-semibold text-slate-700 mb-2 block">
               Assessment
             </label>
-
             <div className="relative">
               <FileText
                 size={16}
                 className="absolute left-3 top-3 text-slate-400"
               />
-
               <input
                 type="text"
                 name="assessment"
@@ -184,12 +166,10 @@ const EditCandidate = () => {
           </div>
 
           {/* Status */}
-
           <div>
             <label className="text-sm font-semibold text-slate-700 mb-2 block">
               Status
             </label>
-
             <select
               name="status"
               value={candidate.status}
@@ -204,13 +184,10 @@ const EditCandidate = () => {
           </div>
         </div>
 
-        {/* Buttons */}
-
+        {/* Action Buttons */}
         <div className="flex justify-end gap-3 mt-8">
           <button
-            onClick={() =>
-              navigate(`/admin/candidates/${id}`)
-            }
+            onClick={() => navigate(`/admin/candidates/${id}`)}
             className="px-5 py-2.5 border border-slate-300 rounded-xl font-medium hover:bg-slate-50"
           >
             Cancel

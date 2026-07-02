@@ -1,18 +1,24 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Search,
   Plus,
   Download,
-  ChevronLeft,
-  ChevronRight,
-  Filter,
   RotateCcw,
   Edit2,
   MoreVertical,
   FileText,
+  Eye,
 } from "lucide-react";
 
 const AdminQuestions = () => {
+  const navigate = useNavigate();
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedAssessment, setSelectedAssessment] = useState("");
+  const [selectedDifficulty, setSelectedDifficulty] = useState("");
+  const [selectedType, setSelectedType] = useState("");
+
   const questions = [
     {
       id: "Q-001",
@@ -64,6 +70,50 @@ const AdminQuestions = () => {
     },
   ];
 
+  // Dynamic metrics helpers
+  const assessments = [...new Set(questions.map((q) => q.assessment))];
+  
+  const getDifficultyCount = (diff) => questions.filter((q) => q.difficulty === diff).length;
+  const getTypeCount = (type) => questions.filter((q) => q.type === type).length;
+  const getAssessmentCount = (asm) => questions.filter((q) => q.assessment === asm).length;
+
+  const filteredQuestions = questions.filter(
+    (item) => {
+      const matchesSearch =
+        item.question
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        item.assessment
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        item.id
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase());
+
+      const matchesAssessment =
+        !selectedAssessment ||
+        item.assessment === selectedAssessment;
+
+      const matchesDifficulty =
+        !selectedDifficulty ||
+        item.difficulty === selectedDifficulty;
+
+      const matchesType =
+        !selectedType ||
+        item.type === selectedType;
+
+      return (
+        matchesSearch &&
+        matchesAssessment &&
+        matchesDifficulty &&
+        matchesType
+      );
+    }
+  );
+
+  // Check if any filters are actively applied
+  const isAnyFilterActive = selectedAssessment || selectedDifficulty || selectedType || searchTerm;
+
   return (
     <div className="px-6 pb-6 pt-0 bg-[#F8FAFC] min-h-screen space-y-2 antialiased font-sans">
       {/* Header */}
@@ -78,12 +128,18 @@ const AdminQuestions = () => {
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
-          <button className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 transition-colors duration-150">
+          <button 
+            onClick={() => alert("Import Questions Coming Soon")}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 transition-colors duration-150"
+          >
             <Download size={16} className="text-slate-500" />
             Import Questions
           </button>
 
-          <button className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-xl text-sm font-semibold shadow-sm transition-colors duration-150">
+          <button 
+            onClick={() => navigate("/admin/questions/create")}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-xl text-sm font-semibold shadow-sm transition-colors duration-150"
+          >
             <Plus size={16} />
             Add Question
           </button>
@@ -92,93 +148,112 @@ const AdminQuestions = () => {
 
       {/* Top Section / Metrics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Total Questions */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex justify-between items-center">
+        {/* Total Questions Card (Dynamic Filter State) */}
+        <div 
+          onClick={() => {
+            setSearchTerm("");
+            setSelectedAssessment("");
+            setSelectedDifficulty("");
+            setSelectedType("");
+          }}
+          className={`bg-white rounded-2xl p-5 shadow-sm flex justify-between items-center cursor-pointer transition-all ${
+            !isAnyFilterActive
+              ? "border-2 border-blue-500 ring-2 ring-blue-500/5"
+              : "border border-slate-200 hover:border-blue-300 hover:shadow-md"
+          }`}
+        >
           <div>
             <h2 className="text-4xl font-bold text-slate-900 tracking-tight">
-              1,248
+              {filteredQuestions.length}
             </h2>
             <p className="text-slate-500 text-sm font-medium mt-1">
-              Total Questions
+              {!isAnyFilterActive ? "Total Questions" : "Filtered Matches"}
             </p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center border border-blue-100">
-            <FileText size={22} className="text-blue-600" />
+          <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-colors ${
+            !isAnyFilterActive ? "bg-blue-50 border-blue-100" : "bg-slate-50 border-slate-100"
+          }`}>
+            <FileText size={22} className={!isAnyFilterActive ? "text-blue-600" : "text-slate-500"} />
           </div>
         </div>
 
-        {/* Categories */}
+        {/* Assessments / Categories Card */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <h3 className="font-bold text-sm text-slate-900 tracking-wide uppercase mb-2">
-            Categories
+            Assessments
           </h3>
-          <div className="space-y-2 text-sm text-slate-900">
-            <div className="flex justify-between items-center">
-              <span>Programming</span>
-              <span className="font-semibold text-slate-900 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">15</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span>Web Development</span>
-              <span className="font-semibold text-slate-900 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">12</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span>Database</span>
-              <span className="font-semibold text-slate-900 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">8</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span>Design</span>
-              <span className="font-semibold text-slate-900 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">6</span>
-            </div>
+          <div className="space-y-1 text-sm text-slate-900 max-h-[110px] overflow-y-auto pr-1">
+            {assessments.slice(0, 4).map((asm) => {
+              const isActive = selectedAssessment === asm;
+              return (
+                <div
+                  key={asm}
+                  onClick={() => setSelectedAssessment(isActive ? "" : asm)}
+                  className={`flex justify-between items-center cursor-pointer px-2 py-1 rounded-lg transition-colors text-xs font-medium ${
+                    isActive ? "bg-blue-50 text-blue-700 font-semibold" : "hover:bg-slate-50 text-slate-700"
+                  }`}
+                >
+                  <span className="truncate mr-2">{asm}</span>
+                  <span className={`px-1.5 py-0.5 text-[10px] rounded border ${
+                    isActive ? "bg-blue-100 border-blue-200 text-blue-800" : "bg-slate-50 border-slate-100 text-slate-600"
+                  }`}>
+                    {getAssessmentCount(asm)}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Difficulty */}
+        {/* Difficulty Card */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <h3 className="font-bold text-sm text-slate-900 tracking-wide uppercase mb-2">
             Difficulty
           </h3>
-          <div className="space-y-2 text-sm text-slate-600">
-            <div className="flex items-center justify-between">
-              <span className="font-medium text-slate-600">Easy</span>
-              <span className="font-semibold text-slate-900">24</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="font-medium text-slate-600">Medium</span>
-              <span className="font-semibold text-slate-900">18</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="font-medium text-slate-600">Hard</span>
-              <span className="font-semibold text-slate-900">10</span>
-            </div>
+          <div className="space-y-1 text-sm text-slate-600">
+            {["Easy", "Medium", "Hard"].map((level) => {
+              const isActive = selectedDifficulty === level;
+              return (
+                <div 
+                  key={level}
+                  onClick={() => setSelectedDifficulty(isActive ? "" : level)}
+                  className={`flex items-center justify-between px-2 py-1 rounded-lg cursor-pointer transition-colors text-xs font-medium ${
+                    isActive ? "bg-blue-50 text-blue-700 font-semibold" : "hover:bg-slate-50 text-slate-600"
+                  }`}
+                >
+                  <span>{level}</span>
+                  <span className={isActive ? "text-blue-700 font-bold" : "font-semibold text-slate-900"}>
+                    {getDifficultyCount(level)}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Question Types */}
+        {/* Question Types Card */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <h3 className="font-bold text-sm text-slate-900 tracking-wide uppercase mb-2">
             Question Types
           </h3>
-
-          <div className="space-y-2 text-sm text-slate-600">
-            <div className="flex justify-between items-center">
-              <span>MCQ</span>
-              <span className="font-semibold text-slate-900">20</span>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <span>Short Answer</span>
-              <span className="font-semibold text-slate-900">15</span>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <span>Coding</span>
-              <span className="font-semibold text-slate-900">12</span>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <span>Long Answer</span>
-              <span className="font-semibold text-slate-900">8</span>
-            </div>
+          <div className="space-y-1 text-sm text-slate-600">
+            {["MCQ", "Short Answer", "Coding", "Long Answer"].map((type) => {
+              const isActive = selectedType === type;
+              return (
+                <div 
+                  key={type}
+                  onClick={() => setSelectedType(isActive ? "" : type)}
+                  className={`flex justify-between items-center px-2 py-1 rounded-lg cursor-pointer transition-colors text-xs font-medium ${
+                    isActive ? "bg-blue-50 text-blue-700 font-semibold" : "hover:bg-slate-50 text-slate-600"
+                  }`}
+                >
+                  <span>{type}</span>
+                  <span className={isActive ? "text-blue-700 font-bold" : "font-semibold text-slate-900"}>
+                    {getTypeCount(type)}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -194,31 +269,62 @@ const AdminQuestions = () => {
             <input
               type="text"
               placeholder="Search questions..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 placeholder:text-slate-400 transition-all duration-150"
             />
           </div>
 
-          <select className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer">
-            <option>All Assessments</option>
+          <select 
+            value={selectedAssessment}
+            onChange={(e) => setSelectedAssessment(e.target.value)}
+            className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer"
+          >
+            <option value="">All Assessments</option>
+            {assessments.map((assessment) => (
+              <option key={assessment} value={assessment}>
+                {assessment}
+              </option>
+            ))}
           </select>
 
-          <select className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer">
-            <option>All Difficulty</option>
+          <select 
+            value={selectedDifficulty}
+            onChange={(e) => setSelectedDifficulty(e.target.value)}
+            className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer"
+          >
+            <option value="">All Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
           </select>
 
-          <select className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer">
-            <option>All Types</option>
+          <select 
+            value={selectedType}
+            onChange={(e) => setSelectedType(e.target.value)}
+            className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer"
+          >
+            <option value="">All Types</option>
+            <option value="MCQ">MCQ</option>
+            <option value="Short Answer">Short Answer</option>
+            <option value="Coding">Coding</option>
+            <option value="Long Answer">Long Answer</option>
           </select>
 
-          <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium border border-slate-200 bg-white text-slate-700 rounded-xl hover:bg-slate-50 transition-colors shadow-sm">
-            <Filter size={14} className="text-slate-500" />
-            Filter
-          </button>
-
-          <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
-            <RotateCcw size={14} />
-            Reset
-          </button>
+          {isAnyFilterActive && (
+            <button 
+              onClick={() => {
+                setSearchTerm("");
+                setSelectedAssessment("");
+                setSelectedDifficulty("");
+                setSelectedType("");
+              }}
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors ml-auto animate-fade-in"
+            >
+              <RotateCcw size={14} />
+              Reset
+            </button>
+          )}
         </div>
       </div>
 
@@ -244,13 +350,20 @@ const AdminQuestions = () => {
             </thead>
 
             <tbody className="divide-y divide-slate-100">
-              {questions.map((item) => (
+              {filteredQuestions.map((item) => (
                 <tr
                   key={item.id}
-                  className="hover:bg-slate-50/80 transition-colors group"
+                  onClick={() => navigate(`/admin/questions/${item.id}`)}
+                  className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
                 >
                   <td className="p-4 pl-6 max-w-xl">
-                    <p className="font-semibold text-sm text-slate-800 leading-relaxed group-hover:text-blue-600 transition-colors">
+                    <p 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/admin/questions/${item.id}`);
+                      }}
+                      className="font-semibold text-sm text-slate-800 leading-relaxed group-hover:text-blue-600 transition-colors cursor-pointer"
+                    >
                       {item.question}
                     </p>
                     <p className="text-[11px] font-mono text-slate-400 mt-1 bg-slate-100 inline-block px-1.5 py-0.5 rounded">
@@ -286,54 +399,54 @@ const AdminQuestions = () => {
                     {item.date}
                   </td>
 
-                  <td className="p-4 pr-6">
+                  <td className="p-4 pr-6" onClick={(e) => e.stopPropagation()}>
                     <div className="flex justify-end items-center gap-1.5">
-                      <button className="p-2 border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-all shadow-sm">
+                      <button
+                        onClick={() => navigate(`/admin/questions/${item.id}`)}
+                        className="p-2 border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-all shadow-sm"
+                      >
+                        <Eye size={13} />
+                      </button>
+                      <button
+                        onClick={() => navigate(`/admin/questions/${item.id}/edit`)}
+                        className="p-2 border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-all shadow-sm"
+                      >
                         <Edit2 size={13} />
                       </button>
-                      <button className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all">
+                      <button 
+                        onClick={() => alert("Delete, Duplicate & Assign will be added after backend integration")}
+                        className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all"
+                      >
                         <MoreVertical size={14} />
                       </button>
                     </div>
                   </td>
                 </tr>
               ))}
+
+              {filteredQuestions.length === 0 && (
+                <tr>
+                  <td
+                    colSpan="6"
+                    className="text-center py-10 text-slate-500 font-medium"
+                  >
+                    No questions match the current filters.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
 
-        {/* Footer Pagination */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-4 border-t border-slate-100 bg-slate-50/30">
+        {/* Clean Static Footer */}
+        <div className="flex justify-between items-center p-4 border-t border-slate-100 bg-slate-50/40">
           <p className="text-xs font-medium text-slate-500">
-            Showing <span className="text-slate-800">1 to 6</span> of <span className="text-slate-800">1,248</span> questions
+            Showing <span className="text-slate-800">{filteredQuestions.length}</span> of <span className="text-slate-800">{questions.length}</span> total items
           </p>
-
-          <div className="flex items-center gap-1.5">
-            <button className="p-1.5 border border-slate-200 rounded-lg bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-40 shadow-sm transition-colors">
-              <ChevronLeft size={14} />
-            </button>
-
-            <button className="w-7 h-7 flex items-center justify-center bg-blue-600 text-white rounded-lg text-xs font-bold shadow-sm">
-              1
-            </button>
-
-            <button className="w-7 h-7 flex items-center justify-center border border-slate-200 bg-white text-slate-600 rounded-lg text-xs font-semibold hover:bg-slate-50 transition-colors">
-              2
-            </button>
-
-            <button className="w-7 h-7 flex items-center justify-center border border-slate-200 bg-white text-slate-600 rounded-lg text-xs font-semibold hover:bg-slate-50 transition-colors">
-              3
-            </button>
-
-            <span className="px-1 text-slate-400 text-xs font-medium">...</span>
-
-            <button className="w-7 h-7 flex items-center justify-center border border-slate-200 bg-white text-slate-600 rounded-lg text-xs font-semibold hover:bg-slate-50 transition-colors">
-              25
-            </button>
-
-            <button className="p-1.5 border border-slate-200 rounded-lg bg-white text-slate-500 hover:bg-slate-50 shadow-sm transition-colors">
-              <ChevronRight size={14} />
-            </button>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-slate-400 italic">
+              
+            </span>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Download,
   ChevronDown,
@@ -9,8 +9,6 @@ import {
   Eye,
   Edit2,
   MoreVertical,
-  ChevronLeft,
-  ChevronRight,
   FileText,
   PlayCircle,
   FileEdit,
@@ -18,16 +16,34 @@ import {
 } from "lucide-react";
 
 const AssessmentsContent = () => {
+  // Filter States
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedRole, setSelectedRole] = useState("");
+
   const assessmentList = [
-    { id: "AST-001", title: "Frontend Developer Test", role: "Frontend Developer", category: "Web Development", questions: 25, duration: "60 mins", status: "Ongoing", date: "Jun 24, 2026", initial: "FD", color: "bg-blue-50 text-blue-600" },
-    { id: "AST-002", title: "React Advanced Assessment", role: "React Developer", category: "Frontend", questions: 30, duration: "75 mins", status: "Ongoing", date: "Jun 23, 2026", initial: "RA", color: "bg-emerald-50 text-emerald-600" },
-    { id: "AST-003", title: "JavaScript Fundamentals", role: "JavaScript Developer", category: "Programming", questions: 20, duration: "45 mins", status: "Draft", date: "Jun 22, 2026", initial: "JS", color: "bg-purple-50 text-purple-600" },
-    { id: "AST-004", title: "Python Programming Test", role: "Python Developer", category: "Programming", questions: 25, duration: "60 mins", status: "Ongoing", date: "Jun 21, 2026", initial: "PY", color: "bg-orange-50 text-orange-600" },
-    { id: "AST-005", title: "UI/UX Design Assessment", role: "UI/UX Designer", category: "Design", questions: 20, duration: "50 mins", status: "Completed", date: "Jun 20, 2026", initial: "UI", color: "bg-teal-50 text-teal-600" },
-    { id: "AST-006", title: "Backend Developer Test", role: "Backend Developer", category: "Backend", questions: 30, duration: "90 mins", status: "Completed", date: "Jun 19, 2026", initial: "BE", color: "bg-amber-50 text-amber-600" },
-    { id: "AST-007", title: "Data Structures & Algorithms", role: "Software Engineer", category: "Programming", questions: 35, duration: "90 mins", status: "Draft", date: "Jun 18, 2026", initial: "DS", color: "bg-pink-50 text-pink-600" },
-    { id: "AST-008", title: "QA Automation Assessment", role: "QA Engineer", category: "Testing", questions: 25, duration: "60 mins", status: "Ongoing", date: "Jun 17, 2026", initial: "QA", color: "bg-sky-50 text-sky-600" },
+    { id: "AST-001", title: "Frontend Developer Test", role: "Frontend Developer", category: "Web Development", questions: 25, duration: "60 mins", status: "Completed", date: "Jun 24, 2026", initial: "FD", color: "bg-blue-50 text-blue-600" },
+    { id: "AST-002", title: "React Advanced Assessment", role: "React Developer", category: "Frontend", questions: 30, duration: "75 mins", status: "Ongoing", date: "Jun 23, 2026", initial: "RA", color: "bg-emerald-50 text-emerald-600" }
   ];
+
+  // Dynamic values extracted from the list
+  const categories = [...new Set(assessmentList.map(item => item.category))];
+  const roles = [...new Set(assessmentList.map(item => item.role))];
+
+  // Filter Logic Implementation
+  const filteredAssessments = assessmentList.filter((item) => {
+    const matchesSearch = 
+      item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.role.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.category.toLowerCase().includes(searchTerm.toLowerCase());
+      
+    const matchesStatus = selectedStatus ? item.status === selectedStatus : true;
+    const matchesCategory = selectedCategory ? item.category === selectedCategory : true;
+    const matchesRole = selectedRole ? item.role === selectedRole : true;
+
+    return matchesSearch && matchesStatus && matchesCategory && matchesRole;
+  });
 
   return (
     <div className="p-4 pt-1 space-y-3 w-full bg-[#F8FAFC] font-sans antialiased">
@@ -57,7 +73,7 @@ const AssessmentsContent = () => {
         {/* Total Assessments */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">342</h2>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">4</h2>
             <p className="text-xs font-semibold text-slate-900 mt-0.5">Total Assessments</p>
           </div>
           <div className="w-11 h-11 rounded-xl bg-blue-50/70 flex items-center justify-center shrink-0">
@@ -68,7 +84,7 @@ const AssessmentsContent = () => {
         {/* Ongoing Assessments */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">68</h2>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">1</h2>
             <p className="text-xs font-semibold text-slate-900 mt-0.5">Ongoing Assessments</p>
           </div>
           <div className="w-11 h-11 rounded-xl bg-emerald-50/70 flex items-center justify-center shrink-0">
@@ -79,7 +95,7 @@ const AssessmentsContent = () => {
         {/* Draft Assessments */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">132</h2>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">2</h2>
             <p className="text-xs font-semibold text-slate-900 mt-0.5">Draft Assessments</p>
           </div>
           <div className="w-11 h-11 rounded-xl bg-purple-50/70 flex items-center justify-center shrink-0">
@@ -90,7 +106,7 @@ const AssessmentsContent = () => {
         {/* Completed Assessments */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">142</h2>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">1</h2>
             <p className="text-xs font-semibold text-slate-900 mt-0.5">Completed Assessments</p>
           </div>
           <div className="w-11 h-11 rounded-xl bg-orange-50/70 flex items-center justify-center shrink-0">
@@ -105,24 +121,46 @@ const AssessmentsContent = () => {
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by assessment name, role or category..."
             className="w-full pl-8 pr-3 py-1.5 bg-slate-50/50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:bg-white focus:border-blue-500 placeholder-slate-400 text-slate-700 font-medium transition-all"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-between gap-4 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50">
-            <span>All Status</span>
-            <ChevronDown size={12} className="text-slate-400" />
-          </div>
-          <div className="flex items-center justify-between gap-4 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50">
-            <span>All Categories</span>
-            <ChevronDown size={12} className="text-slate-400" />
-          </div>
-          <div className="flex items-center justify-between gap-4 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50">
-            <span>All Roles</span>
-            <ChevronDown size={12} className="text-slate-400" />
-          </div>
+          <select
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-700 font-medium cursor-pointer hover:bg-slate-50 focus:outline-none"
+          >
+            <option value="">All Status</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Draft">Draft</option>
+            <option value="Completed">Completed</option>
+          </select>
+
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-700 font-medium cursor-pointer hover:bg-slate-50 focus:outline-none"
+          >
+            <option value="">All Categories</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
+
+          <select
+            value={selectedRole}
+            onChange={(e) => setSelectedRole(e.target.value)}
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-700 font-medium cursor-pointer hover:bg-slate-50 focus:outline-none"
+          >
+            <option value="">All Roles</option>
+            {roles.map((role) => (
+              <option key={role} value={role}>{role}</option>
+            ))}
+          </select>
 
           <div className="h-5 w-px bg-slate-200/60 mx-0.5"></div>
 
@@ -130,7 +168,15 @@ const AssessmentsContent = () => {
             <Filter size={12} className="text-slate-400" />
             Filter
           </button>
-          <button className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 px-1 py-1.5 transition-colors">
+          <button
+            onClick={() => {
+              setSearchTerm("");
+              setSelectedStatus("");
+              setSelectedCategory("");
+              setSelectedRole("");
+            }}
+            className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 px-1 py-1.5 transition-colors"
+          >
             <RotateCcw size={12} />
             Reset
           </button>
@@ -158,7 +204,7 @@ const AssessmentsContent = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {assessmentList.map((item, i) => (
+              {filteredAssessments.map((item, i) => (
                 <tr key={i} className="hover:bg-slate-50/40 transition-colors">
                   <td className="py-2.5 px-4">
                     <div className="flex items-center gap-2.5">
@@ -209,32 +255,6 @@ const AssessmentsContent = () => {
               ))}
             </tbody>
           </table>
-        </div>
-
-        {/* Dynamic Pagination Controls Footer */}
-        <div className="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
-          <p>Showing 1 to 8 of 342 assessments</p>
-          
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-0.5">
-              <button className="p-1 rounded-md text-slate-300 hover:text-slate-500 transition">
-                <ChevronLeft size={13} />
-              </button>
-              <button className="w-5 h-5 rounded-md bg-blue-600 text-white font-bold flex items-center justify-center text-[10px]">1</button>
-              <button className="w-5 h-5 rounded-md text-slate-600 hover:bg-slate-50 font-semibold flex items-center justify-center text-[10px]">2</button>
-              <button className="w-5 h-5 rounded-md text-slate-600 hover:bg-slate-50 font-semibold flex items-center justify-center text-[10px]">3</button>
-              <span className="px-1 text-[9px] tracking-widest text-slate-300">...</span>
-              <button className="w-5 h-5 rounded-md text-slate-600 hover:bg-slate-50 font-semibold flex items-center justify-center text-[10px]">43</button>
-              <button className="p-1 rounded-md text-slate-400 hover:text-slate-600 transition">
-                <ChevronRight size={13} />
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 rounded-lg font-semibold text-slate-600 cursor-pointer hover:bg-slate-50 text-[11px]">
-              <span>10 / page</span>
-              <ChevronDown size={11} className="text-slate-400" />
-            </div>
-          </div>
         </div>
       </div>
     </div>

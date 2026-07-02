@@ -29,12 +29,7 @@ const CandidatesContent = () => {
 
   const candidateList = [
     { id: "CAN-00124", name: "Priya Sharma", email: "priya@gmail.com", role: "Frontend Developer", assessment: "Web Development", score: 85, status: "Active", time: "Today, 10:24 AM", initial: "P", color: "bg-purple-100 text-purple-600" },
-    { id: "CAN-00123", name: "Rohit Verma", email: "rohit@gmail.com", role: "React Assessment", assessment: "Frontend", score: 78, status: "Completed", time: "Yesterday, 04:35 PM", initial: "R", color: "bg-blue-100 text-blue-600" },
-    { id: "CAN-00122", name: "Sneha Patel", email: "sneha@gmail.com", role: "JavaScript Test", assessment: "Programming", score: 91, status: "Active", time: "Today, 09:15 AM", initial: "S", color: "bg-orange-100 text-orange-600" },
-    { id: "CAN-00121", name: "Amit Kumar", email: "amit@gmail.com", role: "Frontend Developer", assessment: "Web Development", score: 65, status: "Pending", time: "Jun 23, 2026, 11:20 AM", initial: "A", color: "bg-red-100 text-red-600" },
-    { id: "CAN-00120", name: "Neha Singh", email: "neha@gmail.com", role: "UI/UX Assessment", assessment: "Design", score: 88, status: "Active", time: "Today, 08:45 AM", initial: "N", color: "bg-teal-100 text-teal-600" },
-    { id: "CAN-00119", name: "Vikram Joshi", email: "vikram@gmail.com", role: "Backend Developer", assessment: "Backend", score: 72, status: "Completed", time: "Jun 22, 2026, 03:10 PM", initial: "V", color: "bg-purple-100 text-purple-600" },
-    { id: "CAN-00118", name: "Karan Mehta", email: "karan@gmail.com", role: "Python Assessment", assessment: "Programming", score: 58, status: "Pending", time: "Jun 21, 2026, 01:45 PM", initial: "K", color: "bg-blue-100 text-blue-600" },
+    { id: "CAN-00123", name: "Rohit Verma", email: "rohit@gmail.com", role: "React Assessment", assessment: "Frontend", score: 78, status: "Completed", time: "Yesterday, 04:35 PM", initial: "R", color: "bg-blue-100 text-blue-600" }
   ];
 
   // Dynamic Dropdown Data
@@ -112,7 +107,7 @@ const CandidatesContent = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">248</h2>
+              <h2 className="text-3xl font-bold text-slate-900">4</h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">Total Candidates</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
@@ -128,7 +123,7 @@ const CandidatesContent = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">164</h2>
+              <h2 className="text-3xl font-bold text-slate-900">4</h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">Active Candidates</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center">
@@ -144,7 +139,7 @@ const CandidatesContent = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">84</h2>
+              <h2 className="text-3xl font-bold text-slate-900">4</h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">Completed Assessments</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center">
@@ -160,7 +155,7 @@ const CandidatesContent = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">32</h2>
+              <h2 className="text-3xl font-bold text-slate-900">2</h2>
               <p className="text-sm font-semibold text-slate-800 mt-1">Pending Assessments</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
