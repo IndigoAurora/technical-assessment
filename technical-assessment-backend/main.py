@@ -111,10 +111,10 @@ def get_results(user_id: str, db: Session = Depends(get_db)):
         "feedback": "Test evaluated successfully based on rubric."
     }
 
-# 1 JULY 17:50 THE ADMIN ENDPOINT - For adding new questions to the database
+# --- ADMIN DASHBOARD ROUTES ---
+
 @app.post("/api/admin/questions")
 def create_question(question: QuestionCreate, db: Session = Depends(get_db)):
-    
     # Package the incoming data into our SQLAlchemy blueprint
     new_question = models.Question(
         id=question.id,
@@ -128,46 +128,38 @@ def create_question(question: QuestionCreate, db: Session = Depends(get_db)):
         sample_output=question.sample_output
     )
     
-    # Save it to the database
     db.add(new_question)
     db.commit()
     db.refresh(new_question)
     
     return {"status": "success", "message": f"Question '{question.title}' added to database!"}
 
-# --- ADMIN DASHBOARD ROUTES ---
+@app.get("/api/admin/dashboard")
+def get_dashboard_stats(db: Session = Depends(get_db)):
+    total_questions = db.query(models.Question).count()
+    total_candidates = db.query(models.AssessmentResult).count()
+    
+    return {
+        "total_candidates": total_candidates,
+        "total_assessments": 1, 
+        "total_questions": total_questions,
+        "today_candidates": total_candidates, 
+        "today_assessments": 1,
+        "today_questions": total_questions,
+        "violations_today": 0 
+    }
 
 @app.get("/api/admin/results")
 def get_all_results(db: Session = Depends(get_db)):
-    # Fetch every single completed assessment from the database
     all_results = db.query(models.AssessmentResult).all()
     
     if not all_results:
-        return {"message": "No candidates have taken the assessment yet.", "data": []}
-        
-    return {
-        "status": "success",
-        "total_assessments": len(all_results),
-        "data": all_results
-    }
-
-@app.get("/api/admin/questions")
-def get_all_admin_questions(db: Session = Depends(get_db)):
-    # Pulls all 20 questions from the DB
-    all_questions = db.query(models.Question).all()
+        return {
+            "status": "success", 
+            "stats": {"total_assessments": 0, "passed": 0, "failed": 0},
+            "data": []
+        }
     
-    return {
-        "status": "success",
-        "total_questions": len(all_questions),
-        "data": all_questions
-    }
-
-@app.get("/api/admin/results")
-def get_all_results(db: Session = Depends(get_db)):
-    # Pulls all 5 test submissions from the DB
-    all_results = db.query(models.AssessmentResult).all()
-    
-    # Calculate some quick stats for her top dashboard cards!
     passed_count = sum(1 for r in all_results if r.status == "passed_to_interview")
     failed_count = len(all_results) - passed_count
     
@@ -181,30 +173,39 @@ def get_all_results(db: Session = Depends(get_db)):
         "data": all_results
     }
 
-@app.get("/api/admin/dashboard")
-def get_dashboard_stats(db: Session = Depends(get_db)):
-    # 1. Count the actual rows in your database
-    total_questions = db.query(models.Question).count()
-    total_candidates = db.query(models.AssessmentResult).count()
+@app.get("/api/admin/results/{user_id}")
+def get_candidate_details(user_id: str, db: Session = Depends(get_db)):
+    candidate_result = db.query(models.AssessmentResult).filter(models.AssessmentResult.user_id == user_id).first()
     
-    # 2. Package it exactly how her frontend expects it
+    if not candidate_result:
+        return {"status": "error", "message": "Candidate results not found."}
+        
     return {
-        "total_candidates": total_candidates,
-        "total_assessments": 1, # Hardcoded for now since we only have 1 test type
-        "total_questions": total_questions,
-        "today_candidates": total_candidates, 
-        "today_assessments": 1,
-        "today_questions": total_questions,
-        "violations_today": 0 # We haven't built a proctoring AI yet!
+        "status": "success",
+        "data": {
+            "user_id": candidate_result.user_id,
+            "final_score": candidate_result.score,
+            "status": candidate_result.status,
+            "submitted_code": candidate_result.answers 
+        }
     }
 
 @app.get("/api/admin/candidates")
 def get_all_candidates(db: Session = Depends(get_db)):
-    # Fetch everyone who took a test
     all_results = db.query(models.AssessmentResult).all()
     
     return {
         "status": "success",
         "total_candidates": len(all_results),
         "data": all_results
+    }
+
+@app.get("/api/admin/questions")
+def get_all_admin_questions(db: Session = Depends(get_db)):
+    all_questions = db.query(models.Question).all()
+    
+    return {
+        "status": "success",
+        "total_questions": len(all_questions),
+        "data": all_questions
     }
