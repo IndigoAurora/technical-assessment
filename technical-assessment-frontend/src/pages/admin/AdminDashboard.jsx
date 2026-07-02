@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import {
   Users,
   FileText,
@@ -13,8 +15,43 @@ import {
 } from "lucide-react";
 
 const AdminDashboard = () => {
-  // TODO: Fetch data from backend
-  const recentCandidates = [];
+  const navigate = useNavigate();
+
+  const [dashboardStats, setDashboardStats] = useState({
+    total_candidates: 0,
+    total_assessments: 0,
+    total_questions: 0,
+    today_candidates: 0,
+    today_assessments: 0,
+    today_questions: 0,
+    violations_today: 0,
+  });
+
+  const [recentCandidates, setRecentCandidates] = useState([]);
+
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
+  const fetchDashboardData = async () => {
+    try {
+      const dashboardRes = await axios.get(
+        "http://127.0.0.1:8000/api/admin/dashboard"
+      );
+
+      const candidatesRes = await axios.get(
+        "http://127.0.0.1:8000/api/admin/candidates"
+      );
+
+      setDashboardStats(dashboardRes.data);
+
+      setRecentCandidates(
+        candidatesRes.data.data?.slice(0, 5) || []
+      );
+    } catch (error) {
+      console.error("Dashboard API Error:", error);
+    }
+  };
 
   return (
     <div className="flex-1 bg-[#F8FAFC] px-8 pt-3 pb-6">
@@ -31,64 +68,97 @@ const AdminDashboard = () => {
       {/* Top Section Layout: Three Analytical Counters + Today's Activity */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
         {/* Total Candidates Block */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
+        <div
+          onClick={() => navigate("/admin/candidates")}
+          className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        >
           <div>
             <div className="flex justify-between items-start">
               <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
                 <Users className="text-blue-600" size={22} />
               </div>
               <div className="text-[11px] font-bold text-blue-600 flex items-center gap-1 mt-1">
-                <span className="text-sm font-normal">↑</span> -- added today
+                <span className="text-sm font-normal">{dashboardStats.today_candidates}</span> added today
               </div>
             </div>
             <p className="text-sm font-semibold text-slate-800 mt-4">
               Total Candidates
             </p>
-            <h2 className="text-3xl font-black text-slate-800 mt-1">--</h2>
+            <h2 className="text-3xl font-black text-slate-800 mt-1">
+              {dashboardStats.total_candidates}
+            </h2>
           </div>
-          <button className="mt-6 w-full py-2.5 rounded-xl border border-blue-50 text-xs font-bold text-blue-600 hover:bg-blue-50/50 transition flex items-center justify-center gap-1">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate("/admin/candidates");
+            }}
+            className="mt-6 w-full py-2.5 rounded-xl border border-blue-50 text-xs font-bold text-blue-600 hover:bg-blue-50/50 transition flex items-center justify-center gap-1"
+          >
             View Candidates <ArrowRight size={14} />
           </button>
         </div>
 
         {/* Total Assessments Block */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
+        <div
+          onClick={() => navigate("/admin/assessments")}
+          className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        >
           <div>
             <div className="flex justify-between items-start">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center">
                 <FileText className="text-emerald-600" size={22} />
               </div>
               <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1.5 mt-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> -- active assessments
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>  active assessments
               </div>
             </div>
             <p className="text-base font-semibold text-slate-900 mt-4">
               Total Assessments
             </p>
-            <h2 className="text-3xl font-black text-slate-800 mt-1">--</h2>
+            <h2 className="text-3xl font-black text-slate-800 mt-1">
+              {dashboardStats.total_assessments}
+            </h2>
           </div>
-          <button className="mt-6 w-full py-2.5 rounded-xl border border-emerald-50 text-xs font-bold text-emerald-600 hover:bg-emerald-50/50 transition flex items-center justify-center gap-1">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate("/admin/assessments");
+            }}
+            className="mt-6 w-full py-2.5 rounded-xl border border-emerald-50 text-xs font-bold text-emerald-600 hover:bg-emerald-50/50 transition flex items-center justify-center gap-1"
+          >
             View Assessments <ArrowRight size={14} />
           </button>
         </div>
 
         {/* Total Questions Block */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
+        <div
+          onClick={() => navigate("/admin/questions")}
+          className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        >
           <div>
             <div className="flex justify-between items-start">
               <div className="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center">
                 <BookOpen className="text-purple-600" size={22} />
               </div>
               <div className="text-[11px] font-bold text-purple-600 flex items-center gap-1 mt-1">
-                <span className="text-sm font-normal">↑</span> -- added today
+                <span className="text-sm font-normal">{dashboardStats.today_questions}</span>  added today
               </div>
             </div>
             <p className="text-base font-semibold text-slate-900 mt-4">
               Total Questions
             </p>
-            <h2 className="text-3xl font-black text-slate-800 mt-1">--</h2>
+            <h2 className="text-3xl font-black text-slate-800 mt-1">
+              {dashboardStats.total_questions}
+            </h2>
           </div>
-          <button className="mt-6 w-full py-2.5 rounded-xl border border-purple-50 text-xs font-bold text-purple-600 hover:bg-purple-50/50 transition flex items-center justify-center gap-1">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate("/admin/questions");
+            }}
+            className="mt-6 w-full py-2.5 rounded-xl border border-purple-50 text-xs font-bold text-purple-600 hover:bg-purple-50/50 transition flex items-center justify-center gap-1"
+          >
             View Questions <ArrowRight size={14} />
           </button>
         </div>
@@ -104,28 +174,36 @@ const AdminDashboard = () => {
                 <Users size={14} className="opacity-60" />
                 <span>Candidates Added</span>
               </div>
-              <span className="font-bold text-white text-sm">--</span>
+              <span className="font-bold text-white text-sm">
+                {dashboardStats.today_candidates}
+              </span>
             </div>
             <div className="flex justify-between items-center text-slate-300">
               <div className="flex items-center gap-2">
                 <FileText size={14} className="opacity-60" />
                 <span>Assessments Created</span>
               </div>
-              <span className="font-bold text-white text-sm">--</span>
+              <span className="font-bold text-white text-sm">
+                {dashboardStats.today_assessments}
+              </span>
             </div>
             <div className="flex justify-between items-center text-slate-300">
               <div className="flex items-center gap-2">
                 <BookOpen size={14} className="opacity-60" />
                 <span>Questions Added</span>
               </div>
-              <span className="font-bold text-white text-sm">--</span>
+              <span className="font-bold text-white text-sm">
+                {dashboardStats.today_questions}
+              </span>
             </div>
             <div className="flex justify-between items-center text-slate-300">
               <div className="flex items-center gap-2">
                 <ShieldAlert size={14} className="opacity-60" />
                 <span>Violations Detected</span>
               </div>
-              <span className="font-bold text-white text-sm">--</span>
+              <span className="font-bold text-white text-sm">
+                {dashboardStats.violations_today}
+              </span>
             </div>
           </div>
         </div>
@@ -166,8 +244,8 @@ const AdminDashboard = () => {
                       <tr key={candidate.id} className="hover:bg-slate-50/40 transition-colors">
                         <td className="py-3.5 px-6">
                           <div className="flex items-center gap-3">
-                            <div className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shadow-2xs ${candidate.initialBg}`}>
-                              {candidate.initial}
+                            <div className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shadow-2xs ${candidate.initialBg || 'bg-slate-100 text-slate-600'}`}>
+                              {candidate.initial || candidate.name?.charAt(0).toUpperCase()}
                             </div>
                             <div>
                               <p className="font-bold text-slate-800 text-xs">
@@ -183,11 +261,11 @@ const AdminDashboard = () => {
                           {candidate.email}
                         </td>
                         <td className="py-3.5 px-4 text-slate-500 font-medium">
-                          {candidate.date}
+                          {candidate.date || new Date(candidate.created_at).toLocaleDateString()}
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="bg-emerald-50 text-emerald-600 font-bold px-2.5 py-1 rounded-md text-[10px]">
-                            {candidate.status}
+                            {candidate.status || 'Active'}
                           </span>
                         </td>
                         <td className="py-3.5 px-6 text-right">
@@ -309,7 +387,9 @@ const AdminDashboard = () => {
               <Users size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">
+                {dashboardStats.total_candidates}
+              </h4>
               <p className="text-sm font-semibold text-slate-900 mt-1">Active Candidates</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Candidates currently in the system</p>
             </div>
@@ -321,7 +401,9 @@ const AdminDashboard = () => {
               <FileText size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">
+                {dashboardStats.total_assessments}
+              </h4>
               <p className="text-[11px] font-bold text-slate-700 mt-1">Active Assessments</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Assessments currently running</p>
             </div>
@@ -333,7 +415,9 @@ const AdminDashboard = () => {
               <BookOpen size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">
+                {dashboardStats.total_questions}
+              </h4>
               <p className="text-[11px] font-bold text-slate-700 mt-1">Question Bank</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Total questions in bank</p>
             </div>
@@ -345,7 +429,9 @@ const AdminDashboard = () => {
               <ShieldAlert size={18} />
             </div>
             <div>
-              <h4 className="text-xl font-black text-slate-800 leading-none">--</h4>
+              <h4 className="text-xl font-black text-slate-800 leading-none">
+                {dashboardStats.violations_today}
+              </h4>
               <p className="text-[11px] font-bold text-slate-700 mt-1">Violations Today</p>
               <p className="text-[10px] text-slate-400 font-medium leading-tight mt-0.5">Alerts detected today</p>
             </div>
