@@ -7,6 +7,7 @@ import Instructions from "../pages/Instructions";
 import Submitted from "../pages/Submitted";
 import Profile from "../pages/Profile";
 import Support from "../pages/Support";
+import AdminAssessmentMonitoring from "../pages/AdminAssessmentMonitoring";
 
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminCandidates from "../pages/admin/AdminCandidates";
@@ -22,6 +23,7 @@ import AdminSettings from "../pages/admin/AdminSettings";
 import AllCandidates from "../pages/admin/candidates/AllCandidates";
 import CandidateProfile from "../pages/admin/candidates/CandidateProfile";
 import EditCandidate from "../pages/admin/candidates/EditCandidate";
+import AddCandidates from "../pages/admin/candidates/AddCandidates";
 
 /* Results */
 import ResultDetails from "../pages/admin/results/ResultDetails";
@@ -34,6 +36,14 @@ import CreateQuestion from "../pages/admin/questions/CreateQuestion";
 
 import Layout from "../components/layout/Layout";
 import AdminLayout from "../components/layout/AdminLayout";
+
+import AddAssessment from "../pages/admin/assessments/AddAssessment";
+import AssessmentDetails from "../pages/admin/assessments/AssessmentDetails";
+import EditAssessment from "../pages/admin/assessments/EditAssessment";
+import AssignCandidates from "../pages/admin/assessments/AssignCandidates";
+
+import ViolationDetails from "../pages/admin/violations/ViolationDetails";
+
 
 const AppRoutes = () => {
   return (
@@ -129,6 +139,12 @@ const AppRoutes = () => {
           path="dashboard"
           element={<AdminDashboard />}
         />
+        <Route
+           path="/admin/assessment-monitoring"
+           element={
+              <AdminAssessmentMonitoring />
+          }
+        />
 
         {/* =========================
             Candidates
@@ -160,6 +176,11 @@ const AppRoutes = () => {
         />
 
         <Route
+          path="candidates/add"
+          element={<AddCandidates />}
+        />
+
+        <Route
           path="candidates/:id"
           element={<CandidateProfile />}
         />
@@ -176,6 +197,25 @@ const AppRoutes = () => {
         <Route
           path="assessments"
           element={<AdminAssessments />}
+        />
+
+        <Route
+          path="assessments/add"
+          element={<AddAssessment />}
+        />
+
+        <Route
+          path="assessments/:id"
+          element={<AssessmentDetails />}
+        />
+        <Route
+          path="assessments/:id/edit"
+          element={<EditAssessment />}
+        />
+
+        <Route
+          path="assessments/:id/assign"
+          element={<AssignCandidates />}
         />
 
         {/* =========================
@@ -218,6 +258,11 @@ const AppRoutes = () => {
         <Route
           path="violations"
           element={<AdminViolations />}
+        />
+
+        <Route
+          path="violations/:id"
+          element={<ViolationDetails />}
         />
 
         {/* =========================

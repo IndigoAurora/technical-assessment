@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   Save,
@@ -11,14 +11,16 @@ import {
   User,
   Clock,
   ShieldCheck,
+  Trash2,
 } from "lucide-react";
 
 const EditQuestion = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  // State initialization with pre-filled dummy data as specified
-  const [formData, setFormData] = useState({
+  // State initialization: prioritizes passed state, falls back to structure with defaults
+  const initialQuestion = location.state?.question || {
     id: id || "Q-001",
     assessment: "React Advanced",
     type: "Short Answer",
@@ -27,6 +29,7 @@ const EditQuestion = () => {
     status: "Active",
     question: "Explain the Virtual DOM concept in React and describe its advantages over direct DOM manipulation.",
     correctAnswer: "Virtual DOM is a lightweight JavaScript representation of the actual DOM. React compares changes and updates only the necessary nodes.",
+    explanation: "", // Added default key
     mcqOptions: { a: "", b: "", c: "", d: "" },
     mcqCorrect: "A",
     codingLanguage: "JavaScript",
@@ -36,19 +39,30 @@ const EditQuestion = () => {
     createdBy: "Admin User",
     createdAt: "1 july 2026",
     updatedAt: "2 july 2026",
-  });
+  };
 
-  // Future feature placeholder flag tracking if form elements have modifications
-  // TODO: Implement browser beforeunload and router blocker history hooks when sync layer hooks arrive
+  const [formData, setFormData] = useState(initialQuestion);
   const [isDirty, setIsDirty] = useState(false);
 
-  // Future API fetch hook placeholder wrapper
+  // Unsaved changes warning hook for page unloads
   useEffect(() => {
-    // TODO: Fetch question data from backend endpoint by parameters `id`
-    if (id) {
+    const handleBeforeUnload = (e) => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
+
+  // Sync parameters ID if missing from initial incoming state payload
+  useEffect(() => {
+    if (id && !location.state?.question) {
       setFormData((prev) => ({ ...prev, id }));
     }
-  }, [id]);
+  }, [id, location.state]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -72,10 +86,17 @@ const EditQuestion = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Placeholder alert hook; replace with toast.success("Question updated") following package installations
     alert("Question updated successfully!");
     setIsDirty(false);
     navigate(`/admin/questions/${formData.id}`);
+  };
+
+  const handleDelete = () => {
+    if (window.confirm("Are you sure you want to permanently delete this question?")) {
+      alert("Question deleted successfully!");
+      setIsDirty(false);
+      navigate("/admin/questions"); // Redirecting back to inventory board layout
+    }
   };
 
   return (
@@ -113,6 +134,16 @@ const EditQuestion = () => {
           >
             <X size={16} className="text-slate-500" />
             Cancel
+          </button>
+
+          {/* Delete Button (Placed Contextually Between Cancel and Save Changes) */}
+          <button
+            type="button"
+            onClick={handleDelete}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-colors duration-150 w-full sm:w-auto"
+          >
+            <Trash2 size={16} />
+            Delete
           </button>
 
           <button
@@ -321,9 +352,9 @@ const EditQuestion = () => {
             </div>
           )}
 
-          {/* Section 4: Pure Text Reference Answer Area Wrapper Component */}
+          {/* Section 4: Pure Text Reference Answer Area & Explanation Field Container */}
           {(formData.type === "Short Answer" || formData.type === "Long Answer") && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 animate-fade-in">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5 animate-fade-in">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
                 <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center border border-blue-100">
                   <FileText size={16} className="text-blue-600" />
@@ -344,6 +375,21 @@ const EditQuestion = () => {
                   rows={4}
                   required
                   placeholder="Insert typical gold standard text answer grading references here..."
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all leading-relaxed"
+                />
+              </div>
+
+              {/* Added Explanation field inline right underneath the answer evaluation text field */}
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                  Explanation
+                </label>
+                <textarea
+                  name="explanation"
+                  value={formData.explanation || ""}
+                  onChange={handleInputChange}
+                  rows={4}
+                  placeholder="Explain why this evaluation key holds valid parameters..."
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all leading-relaxed"
                 />
               </div>
@@ -384,22 +430,6 @@ const EditQuestion = () => {
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
                   Starter Template Code Block
                 </label>
-                {/* 
-                  TODO: Swap out this fallback textarea container for the standalone Monaco Code Editor environment
-                  matching setup imports instantiated inside Assessment.jsx:
-                  
-                  <Editor
-                    height="240px"
-                    language={formData.codingLanguage.toLowerCase()}
-                    theme="vs-dark"
-                    value={formData.codingStarter}
-                    onChange={(val) => {
-                      setIsDirty(true);
-                      setFormData(prev => ({ ...prev, codingStarter: val || "" }));
-                    }}
-                    options={{ minimap: { enabled: false }, fontSize: 13 }}
-                  />
-                */}
                 <textarea
                   name="codingStarter"
                   value={formData.codingStarter}

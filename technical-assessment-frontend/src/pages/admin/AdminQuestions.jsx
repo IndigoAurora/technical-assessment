@@ -9,6 +9,8 @@ import {
   MoreVertical,
   FileText,
   Eye,
+  Copy,
+  Trash2
 } from "lucide-react";
 
 const AdminQuestions = () => {
@@ -18,7 +20,12 @@ const AdminQuestions = () => {
   const [selectedAssessment, setSelectedAssessment] = useState("");
   const [selectedDifficulty, setSelectedDifficulty] = useState("");
   const [selectedType, setSelectedType] = useState("");
+  const [selectedQuestions, setSelectedQuestions] = useState([]);
+  
+  // Track which row has its action menu dropdown open
+  const [activeMenuId, setActiveMenuId] = useState(null);
 
+  // STEP 1 — Stabilized usage counts inside individual question objects
   const questions = [
     {
       id: "Q-001",
@@ -26,6 +33,7 @@ const AdminQuestions = () => {
       assessment: "JavaScript Fundamentals",
       type: "MCQ",
       difficulty: "Easy",
+      usageCount: 2,
       date: "24 Jun 2026",
     },
     {
@@ -34,6 +42,7 @@ const AdminQuestions = () => {
       assessment: "React Advanced",
       type: "Short Answer",
       difficulty: "Medium",
+      usageCount: 4,
       date: "23 Jun 2026",
     },
     {
@@ -42,6 +51,7 @@ const AdminQuestions = () => {
       assessment: "JavaScript Assessment",
       type: "Coding",
       difficulty: "Hard",
+      usageCount: 1,
       date: "23 Jun 2026",
     },
     {
@@ -50,6 +60,7 @@ const AdminQuestions = () => {
       assessment: "JavaScript Fundamentals",
       type: "MCQ",
       difficulty: "Easy",
+      usageCount: 0,
       date: "22 Jun 2026",
     },
     {
@@ -58,6 +69,7 @@ const AdminQuestions = () => {
       assessment: "Frontend Developer Test",
       type: "Short Answer",
       difficulty: "Medium",
+      usageCount: 3,
       date: "21 Jun 2026",
     },
     {
@@ -66,11 +78,23 @@ const AdminQuestions = () => {
       assessment: "Programming Assessment",
       type: "Coding",
       difficulty: "Hard",
+      usageCount: 2,
       date: "20 Jun 2026",
     },
   ];
 
-  // Dynamic metrics helpers
+  const handleQuestionSelect = (question) => {
+    const exists = selectedQuestions.find((q) => q.id === question.id);
+
+    if (exists) {
+      setSelectedQuestions(
+        selectedQuestions.filter((q) => q.id !== question.id)
+      );
+    } else {
+      setSelectedQuestions([...selectedQuestions, question]);
+    }
+  };
+
   const assessments = [...new Set(questions.map((q) => q.assessment))];
   
   const getDifficultyCount = (diff) => questions.filter((q) => q.difficulty === diff).length;
@@ -80,42 +104,25 @@ const AdminQuestions = () => {
   const filteredQuestions = questions.filter(
     (item) => {
       const matchesSearch =
-        item.question
-          .toLowerCase()
-          .includes(searchTerm.toLowerCase()) ||
-        item.assessment
-          .toLowerCase()
-          .includes(searchTerm.toLowerCase()) ||
-        item.id
-          .toLowerCase()
-          .includes(searchTerm.toLowerCase());
+        item.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.assessment.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.id.toLowerCase().includes(searchTerm.toLowerCase());
 
-      const matchesAssessment =
-        !selectedAssessment ||
-        item.assessment === selectedAssessment;
+      const matchesAssessment = !selectedAssessment || item.assessment === selectedAssessment;
+      const matchesDifficulty = !selectedDifficulty || item.difficulty === selectedDifficulty;
+      const matchesType = !selectedType || item.type === selectedType;
 
-      const matchesDifficulty =
-        !selectedDifficulty ||
-        item.difficulty === selectedDifficulty;
-
-      const matchesType =
-        !selectedType ||
-        item.type === selectedType;
-
-      return (
-        matchesSearch &&
-        matchesAssessment &&
-        matchesDifficulty &&
-        matchesType
-      );
+      return matchesSearch && matchesAssessment && matchesDifficulty && matchesType;
     }
   );
 
-  // Check if any filters are actively applied
   const isAnyFilterActive = selectedAssessment || selectedDifficulty || selectedType || searchTerm;
 
   return (
-    <div className="px-6 pb-6 pt-0 bg-[#F8FAFC] min-h-screen space-y-2 antialiased font-sans">
+    <div 
+      className="px-6 pb-6 pt-0 bg-[#F8FAFC] min-h-screen space-y-2 antialiased font-sans"
+      onClick={() => setActiveMenuId(null)} // Closes custom dropdown if user clicks anywhere outside
+    >
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 -mt-1">
         <div>
@@ -148,7 +155,6 @@ const AdminQuestions = () => {
 
       {/* Top Section / Metrics Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Total Questions Card (Dynamic Filter State) */}
         <div 
           onClick={() => {
             setSearchTerm("");
@@ -177,7 +183,7 @@ const AdminQuestions = () => {
           </div>
         </div>
 
-        {/* Assessments / Categories Card */}
+        {/* Assessments Card */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <h3 className="font-bold text-sm text-slate-900 tracking-wide uppercase mb-2">
             Assessments
@@ -330,20 +336,66 @@ const AdminQuestions = () => {
 
       {/* Main Table Container */}
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-          <h2 className="font-bold text-base text-slate-900">
-            Question Bank
-          </h2>
+        <div className="p-5 border-b border-slate-100 bg-slate-50/50">
+          <div className="flex items-center justify-between">
+            <h2 className="font-bold text-base text-slate-900">
+              Question Bank
+            </h2>
+
+            <div className="text-sm font-semibold text-blue-600">
+              Selected: {selectedQuestions.length}
+            </div>
+          </div>
+
+          {/* STEP 2 — Create Assessment flow preserved exactly */}
+          {selectedQuestions.length > 0 && (
+            <div className="flex items-center mt-3 animate-fade-in">
+              <button
+                onClick={() =>
+                  navigate("/admin/assessments/add", {
+                    state: {
+                      selectedQuestions,
+                    },
+                  })
+                }
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
+              >
+                Create Assessment ({selectedQuestions.length})
+              </button>
+              
+              <button
+                onClick={() => alert("Bulk deletion feature sequence integrated.")}
+                className="ml-3 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-medium transition-colors"
+              >
+                Delete Selected
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
-                <th className="p-4 pl-6">Question</th>
+                <th className="py-3 px-4 pl-6 w-12">
+                  <input
+                    type="checkbox"
+                    className="rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedQuestions(filteredQuestions);
+                      } else {
+                        setSelectedQuestions([]);
+                      }
+                    }}
+                    checked={filteredQuestions.length > 0 && selectedQuestions.length === filteredQuestions.length}
+                  />
+                </th>
+                <th className="p-4">Question</th>
                 <th className="p-4">Assessment</th>
                 <th className="p-4">Type</th>
                 <th className="p-4">Difficulty</th>
+                <th className="p-4">Used In</th>
                 <th className="p-4">Added On</th>
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
@@ -356,7 +408,16 @@ const AdminQuestions = () => {
                   onClick={() => navigate(`/admin/questions/${item.id}`)}
                   className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
                 >
-                  <td className="p-4 pl-6 max-w-xl">
+                  <td className="py-4 px-4 pl-6" onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="checkbox"
+                      className="rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                      checked={selectedQuestions.some((q) => q.id === item.id)}
+                      onChange={() => handleQuestionSelect(item)}
+                    />
+                  </td>
+
+                  <td className="p-4 max-w-xl">
                     <p 
                       onClick={(e) => {
                         e.stopPropagation();
@@ -395,11 +456,16 @@ const AdminQuestions = () => {
                     </span>
                   </td>
 
+                  {/* STEP 1 — Static row target for usageCount values */}
+                  <td className="p-4 text-sm font-semibold text-slate-600">
+                    {item.usageCount}
+                  </td>
+
                   <td className="p-4 text-sm text-slate-500 whitespace-nowrap">
                     {item.date}
                   </td>
 
-                  <td className="p-4 pr-6" onClick={(e) => e.stopPropagation()}>
+                  <td className="p-4 pr-6 relative" onClick={(e) => e.stopPropagation()}>
                     <div className="flex justify-end items-center gap-1.5">
                       <button
                         onClick={() => navigate(`/admin/questions/${item.id}`)}
@@ -413,12 +479,65 @@ const AdminQuestions = () => {
                       >
                         <Edit2 size={13} />
                       </button>
-                      <button 
-                        onClick={() => alert("Delete, Duplicate & Assign will be added after backend integration")}
-                        className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all"
-                      >
-                        <MoreVertical size={14} />
-                      </button>
+                      
+                      {/* STEP 3 — MoreVertical Dynamic Action Dropdown List Menu */}
+                      <div className="relative">
+                        <button 
+                          onClick={() => setActiveMenuId(activeMenuId === item.id ? null : item.id)}
+                          className={`p-2 rounded-lg transition-all ${
+                            activeMenuId === item.id ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                          }`}
+                        >
+                          <MoreVertical size={14} />
+                        </button>
+
+                        {activeMenuId === item.id && (
+                          <div className="absolute right-0 mt-1.5 w-48 bg-white border border-slate-200 rounded-xl shadow-xl py-1.5 z-50 animate-fade-in text-left">
+                            <button
+                              onClick={() => {
+                                setActiveMenuId(null);
+                                navigate(`/admin/questions/${item.id}`);
+                              }}
+                              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                            >
+                              <Eye size={14} className="text-slate-400" />
+                              View Details
+                            </button>
+                            <button
+                              onClick={() => {
+                                setActiveMenuId(null);
+                                navigate(`/admin/questions/${item.id}/edit`);
+                              }}
+                              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                            >
+                              <Edit2 size={14} className="text-slate-400" />
+                              Edit Question
+                            </button>
+                            <button
+                              onClick={() => {
+                                setActiveMenuId(null);
+                                navigate(`/admin/questions/${item.id}/edit`);
+                              }}
+                              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                            >
+                              <Copy size={14} className="text-slate-400" />
+                              Duplicate Question
+                            </button>
+                            <div className="h-px bg-slate-100 my-1"></div>
+                            <button
+                              onClick={() => {
+                                setActiveMenuId(null);
+                                alert(`Deleting Question ${item.id}...`);
+                              }}
+                              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
+                            >
+                              <Trash2 size={14} className="text-red-400" />
+                              Delete Question
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
                     </div>
                   </td>
                 </tr>
@@ -427,7 +546,7 @@ const AdminQuestions = () => {
               {filteredQuestions.length === 0 && (
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="8"
                     className="text-center py-10 text-slate-500 font-medium"
                   >
                     No questions match the current filters.

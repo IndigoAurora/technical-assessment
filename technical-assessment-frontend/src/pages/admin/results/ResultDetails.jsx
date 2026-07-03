@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,6 +18,7 @@ import {
 
 const ResultDetails = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { id } = useParams();
 
   const result = {
@@ -42,8 +44,18 @@ const ResultDetails = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => navigate("/admin/results")}
-            className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50"
+           onClick={() => {
+  if (location.state?.fromAssessmentMonitoring) {
+    navigate("/admin/assessment-monitoring");
+  } else if (location.state?.fromViolation) {
+    navigate(
+      `/admin/violations/${location.state.violationId}`
+    );
+  } else {
+    navigate("/admin/results");
+  }
+}}     
+           className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50"
           >
             <ArrowLeft size={18} />
           </button>

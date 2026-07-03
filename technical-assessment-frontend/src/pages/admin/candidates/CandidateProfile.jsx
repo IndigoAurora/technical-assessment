@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   Mail,
@@ -20,21 +20,22 @@ import {
 const CandidateProfile = () => {
   const navigate = useNavigate();
   const { id } = useParams();
+  const location = useLocation();
 
-  const candidate = {
-    id: id || "CAN-00124",
-    name: "Priya Sharma",
-    email: "priya@gmail.com",
+  const candidate = location.state?.candidate || {
+    id,
+    name: "Unknown Candidate",
+    email: "N/A",
     phone: "+91 9876543210",
-    role: "Frontend Developer",
-    assessment: "Web Development",
+    role: "N/A",
+    assessment: "N/A",
     status: "Active",
-    score: 85,
-    timeTaken: "52 Minutes",
-    violations: 2,
-    rank: 12,
-    resume: "Priya_Sharma_Resume.pdf",
-    joinedDate: "15 Jun 2026",
+    score: 0,
+    timeTaken: "0 Minutes",
+    violations: 0,
+    rank: 0,
+    resume: "No Resume",
+    joinedDate: "N/A",
   };
 
   const violations = [
@@ -66,7 +67,6 @@ const CandidateProfile = () => {
   return (
     <div className="p-4 space-y-4 bg-[#F8FAFC] min-h-screen">
       {/* Header */}
-
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -80,7 +80,6 @@ const CandidateProfile = () => {
             <h1 className="text-3xl font-bold text-slate-900">
               Candidate Profile
             </h1>
-
             <p className="text-slate-500 text-sm">
               View candidate details and assessment information
             </p>
@@ -99,18 +98,16 @@ const CandidateProfile = () => {
       </div>
 
       {/* Candidate Overview */}
-
       <div className="bg-white rounded-2xl border border-slate-200 p-6">
         <div className="flex items-center gap-5">
           <div className="w-24 h-24 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-3xl font-bold">
-            P
+            {candidate.name?.charAt(0)}
           </div>
 
           <div className="flex-1">
             <h2 className="text-2xl font-bold text-slate-900">
               {candidate.name}
             </h2>
-
             <p className="text-slate-500 mt-1">
               Candidate ID: {candidate.id}
             </p>
@@ -119,7 +116,6 @@ const CandidateProfile = () => {
               <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
                 {candidate.status}
               </span>
-
               <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">
                 {candidate.assessment}
               </span>
@@ -129,10 +125,8 @@ const CandidateProfile = () => {
       </div>
 
       {/* Information + Stats */}
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Personal Info */}
-
         <div className="bg-white rounded-2xl border border-slate-200 p-5">
           <h3 className="font-bold text-slate-900 mb-5">
             Personal Information
@@ -167,7 +161,6 @@ const CandidateProfile = () => {
         </div>
 
         {/* Stats */}
-
         <div className="bg-white rounded-2xl border border-slate-200 p-5">
           <h3 className="font-bold text-slate-900 mb-5">
             Assessment Summary
@@ -230,7 +223,6 @@ const CandidateProfile = () => {
       </div>
 
       {/* Resume */}
-
       <div className="bg-white rounded-2xl border border-slate-200 p-5">
         <h3 className="font-bold text-slate-900 mb-4">
           Resume
@@ -239,12 +231,10 @@ const CandidateProfile = () => {
         <div className="flex items-center justify-between border border-slate-200 rounded-xl p-4">
           <div className="flex items-center gap-3">
             <FileText className="text-blue-600" />
-
             <div>
               <p className="font-semibold">
                 {candidate.resume}
               </p>
-
               <p className="text-sm text-slate-500">
                 Uploaded Resume Document
               </p>
@@ -259,7 +249,6 @@ const CandidateProfile = () => {
       </div>
 
       {/* Violations */}
-
       <div className="bg-white rounded-2xl border border-slate-200 p-5">
         <h3 className="font-bold text-slate-900 mb-4">
           Violation History
@@ -278,7 +267,6 @@ const CandidateProfile = () => {
                 />
                 <span>{item.type}</span>
               </div>
-
               <span className="text-sm text-slate-500">
                 {item.time}
               </span>
@@ -288,7 +276,6 @@ const CandidateProfile = () => {
       </div>
 
       {/* Activity Timeline */}
-
       <div className="bg-white rounded-2xl border border-slate-200 p-5">
         <h3 className="font-bold text-slate-900 mb-4">
           Activity Timeline
@@ -304,12 +291,10 @@ const CandidateProfile = () => {
                 size={18}
                 className="text-green-500 mt-0.5"
               />
-
               <div>
                 <p className="font-medium">
                   {item.title}
                 </p>
-
                 <p className="text-sm text-slate-500">
                   {item.date}
                 </p>
@@ -320,12 +305,10 @@ const CandidateProfile = () => {
       </div>
 
       {/* Notes */}
-
       <div className="bg-white rounded-2xl border border-slate-200 p-5">
         <h3 className="font-bold text-slate-900 mb-4">
           Admin Notes
         </h3>
-
         <textarea
           rows={4}
           placeholder="Add notes about this candidate..."

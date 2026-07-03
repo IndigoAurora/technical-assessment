@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Download,
   ChevronDown,
@@ -16,6 +17,11 @@ import {
 } from "lucide-react";
 
 const AssessmentsContent = () => {
+  const navigate = useNavigate();
+
+  // Active Menu State for Three Dots dropdown
+  const [activeMenuId, setActiveMenuId] = useState(null);
+
   // Filter States
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
@@ -61,7 +67,10 @@ const AssessmentsContent = () => {
             Export
             <ChevronDown size={11} className="text-slate-400 ml-0.5" />
           </button>
-          <button className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition shadow-2xs">
+          <button
+            onClick={() => navigate("/admin/assessments/add")}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition shadow-2xs"
+          >
             <Plus size={14} />
             Add Assessment
           </button>
@@ -184,13 +193,13 @@ const AssessmentsContent = () => {
       </div>
 
       {/* Assessment Table Container */}
-      <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-visible">
         <div className="p-3.5 border-b border-slate-100">
           <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Assessment List</h2>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-visible">
+          <table className="w-full text-left text-xs relative">
             <thead className="bg-[#F8FAFC] text-slate-400 text-[10px] font-bold uppercase tracking-wider border-b border-slate-100">
               <tr>
                 <th className="py-2.5 px-4">Assessment</th>
@@ -203,7 +212,7 @@ const AssessmentsContent = () => {
                 <th className="py-2.5 px-4 text-right text-slate-900 font-bold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 pb-40">
               {filteredAssessments.map((item, i) => (
                 <tr key={i} className="hover:bg-slate-50/40 transition-colors">
                   <td className="py-2.5 px-4">
@@ -240,15 +249,72 @@ const AssessmentsContent = () => {
                   </td>
                   <td className="py-2.5 px-4 text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <button className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs">
+                      <button
+                        onClick={() => navigate(`/admin/assessments/${item.id}`, { state: { assessment: item } })}
+                        className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs"
+                      >
                         <Eye size={12} />
                       </button>
-                      <button className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs">
+                      <button
+                        onClick={() => navigate(`/admin/assessments/${item.id}/edit`, { state: { assessment: item } })}
+                        className="p-1 text-slate-900 hover:text-black border border-slate-200 bg-slate-50/50 rounded-md transition shadow-3xs"
+                      >
                         <Edit2 size={12} />
                       </button>
-                      <button className="p-1 text-slate-900 hover:text-black transition">
-                        <MoreVertical size={13} />
-                      </button>
+                      
+                      {/* Context Menu Dropdown */}
+                      <div className="relative z-[99999]">
+                        <button
+                          onClick={() => setActiveMenuId(activeMenuId === item.id ? null : item.id)}
+                          className="p-1 text-slate-900 hover:text-black transition"
+                        >
+                          <MoreVertical size={13} />
+                        </button>
+
+                        {activeMenuId === item.id && (
+                          <>
+                            {/* Backdrop overlay layer to intercept clicks outside the menu */}
+                            <div
+                              className="fixed inset-0 z-40"
+                              onClick={() => setActiveMenuId(null)}
+                            />
+
+                            {/* Menu Container */}
+                            <div className="absolute right-0 bottom-8 bg-white border border-slate-200 rounded-xl shadow-lg w-44 z-[99999] text-left py-1 overflow-hidden">
+                              <button
+                                onClick={() => {
+                                  setActiveMenuId(null);
+                                  navigate(`/admin/assessments/${item.id}`, { state: { assessment: item } });
+                                }}
+                                className="w-full text-left px-4 py-2 hover:bg-slate-50 text-slate-700 transition-colors"
+                              >
+                                View Details
+                              </button>
+
+                              <button
+                                onClick={() => {
+                                  setActiveMenuId(null);
+                                  navigate(`/admin/assessments/${item.id}/edit`, { state: { assessment: item } });
+                                }}
+                                className="w-full text-left px-4 py-2 hover:bg-slate-50 text-slate-700 transition-colors"
+                              >
+                                Edit Assessment
+                              </button>
+
+                              <button
+                                onClick={() => {
+                                  setActiveMenuId(null);
+                                  // Your custom deletion logic
+                                }}
+                                className="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 transition-colors"
+                              >
+                                Delete Assessment
+                              </button>
+                            </div>
+                          </>
+                        )}
+                      </div>
+
                     </div>
                   </td>
                 </tr>
