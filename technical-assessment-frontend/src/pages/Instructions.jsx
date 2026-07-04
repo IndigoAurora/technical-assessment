@@ -1,3 +1,5 @@
+import React, { memo } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Monitor,
   Camera,
@@ -8,129 +10,210 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const Instructions = () => {
+const GUIDELINES = [
+  {
+    id: "g1",
+    icon: Monitor,
+    text: "Use a stable internet connection throughout the assessment.",
+    iconColor: "text-blue-700 bg-blue-50",
+  },
+  {
+    id: "g2",
+    icon: Camera,
+    text: "Camera must remain enabled during the assessment.",
+    iconColor: "text-blue-700 bg-blue-50",
+  },
+  {
+    id: "g3",
+    icon: Mic,
+    text: "Microphone access is required.",
+    iconColor: "text-blue-700 bg-blue-50",
+  },
+  {
+    id: "g4",
+    icon: ShieldCheck,
+    text: "Tab switching, minimizing, or leaving the page is prohibited.",
+    iconColor: "text-red-700 bg-red-50",
+  },
+  {
+    id: "g5",
+    icon: FileText,
+    text: "Copy-paste and external assistance are not allowed.",
+    iconColor: "text-amber-700 bg-amber-50",
+  },
+  {
+    id: "g6",
+    icon: Clock3,
+    text: "The assessment timer cannot be paused.",
+    iconColor: "text-purple-700 bg-purple-50",
+  },
+  {
+    id: "g7",
+    icon: CheckCircle2,
+    text: "Your assessment will be automatically submitted when time expires.",
+    iconColor: "text-emerald-700 bg-emerald-50",
+  },
+];
+
+const SUMMARY_ITEMS = [
+  {
+    id: "s1",
+    label: "Role",
+    value: "Full Stack Developer",
+    highlight: false,
+  },
+  {
+    id: "s2",
+    label: "Duration",
+    value: "90 Minutes",
+    highlight: false,
+  },
+  {
+    id: "s3",
+    label: "Questions",
+    value: "20",
+    highlight: false,
+  },
+  {
+    id: "s4",
+    label: "Passing Score",
+    value: "70%",
+    highlight: true,
+  },
+];
+
+const Instructions = memo(() => {
+  const navigate = useNavigate();
+
   return (
-    <main className="bg-slate-50 min-h-screen p-6">
-
-      <div className="max-w-5xl mx-auto">
-
+    <main
+      className="bg-slate-50 min-h-screen px-4 py-6 sm:p-6 md:p-8"
+      aria-labelledby="page-title"
+    >
+      <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 mb-6">
-
-          <h1 className="text-3xl font-bold text-[#0F1F5C]">
+        <header className="bg-white rounded-xl md:rounded-2xl border border-slate-200 p-5 sm:p-6 md:p-8 shadow-sm">
+          <h1
+            id="page-title"
+            className="text-2xl sm:text-3xl font-bold text-[#0F1F5C] tracking-tight"
+          >
             Assessment Instructions
           </h1>
 
-          <p className="text-slate-500 mt-2">
-            Please read all instructions carefully before starting.
+          <p className="text-slate-600 text-sm sm:text-base mt-2 font-medium">
+            Please read all instructions carefully before
+            starting.
           </p>
+        </header>
 
-        </div>
-
-        {/* Instructions */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 mb-6">
-
-          <h2 className="text-xl font-semibold mb-6">
+        {/* Guidelines */}
+        <section
+          className="bg-white rounded-xl md:rounded-2xl border border-slate-200 p-5 sm:p-6 md:p-8 shadow-sm"
+          aria-labelledby="guidelines-heading"
+        >
+          <h2
+            id="guidelines-heading"
+            className="text-lg sm:text-xl font-bold text-slate-900 mb-6"
+          >
             Important Guidelines
           </h2>
 
-          <div className="space-y-5">
+          <ul className="space-y-4">
+            {GUIDELINES.map(
+              ({
+                id,
+                icon: Icon,
+                text,
+                iconColor,
+              }) => (
+                <li
+                  key={id}
+                  className="flex items-start sm:items-center gap-3 sm:gap-4 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                >
+                  <div
+                    className={`p-2 rounded-lg shrink-0 ${iconColor}`}
+                  >
+                    <Icon
+                      className="w-5 h-5"
+                      strokeWidth={2.25}
+                    />
+                  </div>
 
-            <div className="flex items-center gap-4">
-              <Monitor className="text-blue-600" />
-              <p>Use a stable internet connection throughout the assessment.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <Camera className="text-blue-600" />
-              <p>Camera must remain enabled during the assessment.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <Mic className="text-blue-600" />
-              <p>Microphone access is required.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <ShieldCheck className="text-red-500" />
-              <p>Tab switching, minimizing, or leaving the page is prohibited.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <FileText className="text-orange-500" />
-              <p>Copy-paste and external assistance are not allowed.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <Clock3 className="text-purple-500" />
-              <p>The assessment timer cannot be paused.</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <CheckCircle2 className="text-green-600" />
-              <p>Your assessment will be automatically submitted when time expires.</p>
-            </div>
-
-          </div>
-
-        </div>
+                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                    {text}
+                  </p>
+                </li>
+              )
+            )}
+          </ul>
+        </section>
 
         {/* Assessment Summary */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 mb-6">
-
-          <h2 className="text-xl font-semibold mb-6">
+        <section
+          className="bg-white rounded-xl md:rounded-2xl border border-slate-200 p-5 sm:p-6 md:p-8 shadow-sm"
+          aria-labelledby="summary-heading"
+        >
+          <h2
+            id="summary-heading"
+            className="text-lg sm:text-xl font-bold text-slate-900 mb-6"
+          >
             Assessment Summary
           </h2>
 
-          <div className="grid md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SUMMARY_ITEMS.map(
+              ({
+                id,
+                label,
+                value,
+                highlight,
+              }) => (
+                <div
+                  key={id}
+                  className="bg-slate-50 border border-slate-100 rounded-xl p-4 hover:border-slate-200 transition-all"
+                >
+                  <span className="text-slate-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                    {label}
+                  </span>
 
-            <div className="bg-slate-50 rounded-xl p-4">
-              <p className="text-slate-500 text-sm">Role</p>
-              <h3 className="font-semibold mt-1">
-                Full Stack Developer
-              </h3>
-            </div>
-
-            <div className="bg-slate-50 rounded-xl p-4">
-              <p className="text-slate-500 text-sm">Duration</p>
-              <h3 className="font-semibold mt-1">
-                90 Minutes
-              </h3>
-            </div>
-
-            <div className="bg-slate-50 rounded-xl p-4">
-              <p className="text-slate-500 text-sm">Questions</p>
-              <h3 className="font-semibold mt-1">
-                20
-              </h3>
-            </div>
-
-            <div className="bg-slate-50 rounded-xl p-4">
-              <p className="text-slate-500 text-sm">Passing Score</p>
-              <h3 className="font-semibold mt-1 text-green-600">
-                70%
-              </h3>
-            </div>
-
+                  <div
+                    className={`text-base sm:text-lg font-bold mt-2 ${
+                      highlight
+                        ? "text-emerald-700"
+                        : "text-slate-800"
+                    }`}
+                  >
+                    {value}
+                  </div>
+                </div>
+              )
+            )}
           </div>
+        </section>
 
-        </div>
-
-        {/* Buttons */}
-        <div className="flex justify-between">
-
-          <button className="px-6 py-3 border border-slate-300 rounded-xl hover:bg-slate-100">
+        {/* Footer Buttons */}
+        <footer className="flex flex-col sm:flex-row gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => navigate("/assessment")}
+            className="w-full sm:w-auto px-8 py-3.5 border border-slate-300 rounded-xl font-semibold text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100 transition-all text-sm sm:text-base shadow-sm"
+          >
             Back
           </button>
 
-          
-
-        </div>
-
+          <button
+            type="button"
+            onClick={() => navigate("/assessment")}
+            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all text-sm sm:text-base shadow-sm"
+          >
+            Start Assessment
+          </button>
+        </footer>
       </div>
-
     </main>
   );
-};
+});
+
+Instructions.displayName = "Instructions";
 
 export default Instructions;

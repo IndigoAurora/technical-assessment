@@ -1,3 +1,4 @@
+import React, { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Play,
@@ -20,349 +21,359 @@ import {
 import dashboardHero from "../assets/dashboard-hero.png";
 import securityImg from "../assets/security.png";
 
+// --- MEMOIZED ACCESSIBLE SUB-COMPONENTS ---
+
+const OverviewCard = React.memo(({ icon: Icon, title, value, color }) => (
+  <div className="border border-slate-200 rounded-2xl p-4 sm:p-5 hover:shadow-md transition-all duration-300 bg-white group focus-within:ring-2 focus-within:ring-blue-600">
+    <div 
+      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${color} text-white flex items-center justify-center mb-3 sm:mb-4 transition-transform group-hover:scale-105`}
+      aria-hidden="true"
+    >
+      <Icon size={20} className="shrink-0" />
+    </div>
+    <p className="text-slate-500 text-xs sm:text-sm font-medium tracking-wide">{title}</p>
+    <p className="font-bold text-sm sm:text-base md:text-lg text-slate-900 mt-1 break-words leading-tight">
+      {value}
+    </p>
+  </div>
+));
+OverviewCard.displayName = "OverviewCard";
+
+const Feature = React.memo(({ icon: Icon, title, desc }) => (
+  <div className="flex gap-3 sm:gap-4 items-start">
+    <div 
+      className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"
+      aria-hidden="true"
+    >
+      <Icon size={18} className="sm:w-5 sm:h-5" />
+    </div>
+    <div>
+      <h4 className="font-bold text-slate-900 text-xs sm:text-sm md:text-base">
+        {title}
+      </h4>
+      <p className="text-slate-500 text-[11px] sm:text-xs md:text-sm mt-0.5 leading-relaxed">
+        {desc}
+      </p>
+    </div>
+  </div>
+));
+Feature.displayName = "Feature";
+
+const Instruction = React.memo(({ icon: Icon, text }) => (
+  <div className="flex items-center gap-3 sm:gap-4 border-b border-slate-100 pb-3 sm:pb-4 last:border-none last:pb-0">
+    <div 
+      className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"
+      aria-hidden="true"
+    >
+      <Icon size={16} className="sm:w-[18px] sm:h-[18px]" />
+    </div>
+    <p className="text-slate-700 text-xs sm:text-sm md:text-base leading-relaxed">{text}</p>
+  </div>
+));
+Instruction.displayName = "Instruction";
+
+const Tag = React.memo(({ text }) => (
+  <span className="border border-blue-400/40 bg-blue-950/60 rounded-xl px-2.5 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-blue-100 whitespace-nowrap">
+    {text}
+  </span>
+));
+Tag.displayName = "Tag";
+
+// --- MAIN ACCESSIBLE DASHBOARD COMPONENT ---
+
 const Dashboard = () => {
   const navigate = useNavigate();
 
+  const handleStartAssessment = useCallback(() => {
+    navigate("/assessment");
+  }, [navigate]);
+
+  const handleGoToInstructions = useCallback(() => {
+    navigate("/instructions");
+  }, [navigate]);
+
   return (
-    <div className="min-h-screen bg-[#F5F7FB]">
+    <div className="min-h-screen bg-[#F5F7FB] antialiased selection:bg-blue-500 selection:text-white">
       {/* Header */}
-      <div className="bg-white border-b border-slate-200 px-10 py-5 flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-slate-900">
-          Welcome back, Kajal 👋
-        </h2>
+      <header className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-30 shadow-sm backdrop-blur-md bg-white/95">
+        <h1 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 tracking-tight">
+          Welcome back, Kajal <span role="img" aria-label="Waving hand">👋</span>
+        </h1>
 
-        <div className="flex items-center">
-          
-
-          <div className="flex items-center gap-3 cursor-pointer">
-            <div className="w-11 h-11 rounded-full bg-[#0B1E66] text-white flex items-center justify-center font-bold">
+        <div className="flex items-center shrink-0">
+          <div 
+            className="flex items-center gap-2 sm:gap-3 rounded-xl p-1 pr-2 sm:pr-3 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+            role="region"
+            aria-label="User profile information"
+          >
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0B1E66] text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-sm shrink-0">
               K
             </div>
-
-            <div>
-              <h4 className="font-semibold text-slate-900">
+            <div className="hidden xs:block text-left">
+              <p className="font-semibold text-slate-900 text-xs sm:text-sm leading-none">
                 Kajal Kashyap
-              </h4>
-              <p className="text-sm text-slate-500">
+              </p>
+              <p className="text-[10px] sm:text-xs text-slate-500 mt-1 font-medium">
                 Candidate
               </p>
             </div>
-
-          
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="p-7 space-y-6">
+      <main className="p-3 sm:p-6 lg:p-8 max-w-[1600px] mx-auto space-y-4 sm:space-y-6">
         {/* Hero Section */}
-        <div className="bg-gradient-to-br from-[#EEF5FF] via-[#F5F9FF] to-[#EDF4FF] rounded-[32px] p-10 border border-blue-100">
-          <div className="grid lg:grid-cols-[1.4fr_0.9fr_0.7fr] gap-8 items-center">
-            {/* Left */}
-            <div>
-              <span className="bg-[#DDF8E7] text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">
+        <section 
+          className="bg-gradient-to-br from-[#EEF5FF] via-[#F5F9FF] to-[#EDF4FF] rounded-xl sm:rounded-2xl lg:rounded-[32px] p-4 sm:p-6 lg:p-10 border border-blue-100 shadow-sm overflow-hidden"
+          aria-labelledby="hero-heading"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr_1fr] xl:grid-cols-[1.4fr_0.9fr_0.7fr] gap-6 lg:gap-8 items-center">
+            {/* Left Column */}
+            <div className="flex flex-col items-start text-left order-1">
+              <span className="inline-flex bg-[#DDF8E7] text-green-800 px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3 sm:mb-5">
                 READY TO BEGIN
               </span>
 
-              <h1 className="text-5xl font-bold text-[#102A7A] mt-6 leading-tight">
-                Showcase your skills.
-                <br />
-                Build your{" "}
-                <span className="text-blue-500">
-                  future.
-                </span>
-              </h1>
+              <h2 id="hero-heading" className="text-xl sm:text-3xl xl:text-4xl font-black text-[#102A7A] leading-tight tracking-tight">
+                Showcase your skills.<br />
+                Build your <span className="text-blue-600">future.</span>
+              </h2>
 
-              <p className="text-slate-600 text-lg mt-5 max-w-2xl">
-                You're all set to take the assessment.
-                Read the instructions carefully before
-                you begin.
+              <p className="text-slate-600 text-xs sm:text-sm md:text-base mt-2 sm:mt-4 max-w-2xl leading-relaxed">
+                You're all set to take the assessment. Read the instructions carefully before you begin.
               </p>
 
-              <div className="flex items-center gap-5 mt-8">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-5 sm:mt-6 w-full sm:w-auto">
                 <button 
-                  onClick={() => navigate("/assessment")}
-                  className="bg-gradient-to-r from-[#0B1E66] to-[#2563EB] hover:scale-105 transition-all duration-300 text-white px-8 py-4 rounded-xl flex items-center gap-3 font-semibold"
+                  onClick={handleStartAssessment}
+                  className="bg-gradient-to-r from-[#0B1E66] to-[#2563EB] hover:shadow-md active:scale-98 transition-all duration-200 text-white px-5 sm:px-7 py-3 rounded-xl flex items-center justify-center gap-2 font-semibold text-xs sm:text-sm md:text-base focus:outline-none focus:ring-4 focus:ring-blue-600/30 whitespace-nowrap"
+                  aria-label="Start your 90-minute assessment now"
                 >
-                  <Play size={18} fill="white" />
+                  <Play size={14} className="sm:w-4 sm:h-4" fill="currentColor" aria-hidden="true" />
                   Start Assessment
                 </button>
 
-                <p className="text-slate-600">
+                <p className="text-slate-600 text-[11px] sm:text-xs font-semibold text-center sm:text-left tracking-wide px-1 whitespace-nowrap">
                   Takes ~90 Minutes
                 </p>
               </div>
             </div>
 
             {/* Middle: Image Section */}
-            <div className="flex justify-center xl:justify-center -ml-6">
+            <div className="flex justify-center order-3 lg:order-2 mt-2 lg:mt-0">
               <img
                 src={dashboardHero}
-                alt="Hero"
-                className="w-[460px] xl:w-[580px] object-contain"
+                alt="Visual representation of coding and analytics dashboard overview"
+                loading="eager"
+                width="440"
+                height="320"
+                className="w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[340px] xl:max-w-[420px] h-auto object-contain drop-shadow-sm"
               />
             </div>
 
             {/* Right: Security info block */}
-            <div className="hidden lg:flex flex-col gap-5">
-              <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
-                <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                    <ShieldCheck
-                      size={24}
-                      className="text-blue-600"
-                    />
+            <div className="flex flex-col sm:grid sm:grid-cols-2 lg:flex lg:flex-col gap-3 order-2 lg:order-3 w-full">
+              <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-xl p-3.5 sm:p-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <ShieldCheck size={18} className="sm:w-5 sm:h-5" />
                   </div>
-
                   <div>
-                    <h3 className="font-semibold text-slate-900 text-lg">
+                    <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
                       Secure & Proctored
                     </h3>
-                    <p className="text-slate-500 mt-1">
-                      Your assessment is monitored
-                      to ensure fairness.
+                    <p className="text-slate-500 text-[11px] sm:text-xs mt-0.5 leading-normal">
+                      Your assessment is monitored to ensure complete fairness.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
-                <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                    <ShieldCheck
-                      size={24}
-                      className="text-blue-600"
-                    />
+              <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-xl p-3.5 sm:p-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <ShieldCheck size={18} className="sm:w-5 sm:h-5" />
                   </div>
-
                   <div>
-                    <h3 className="font-semibold text-slate-900 text-lg">
+                    <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
                       Fair & Transparent
                     </h3>
-                    <p className="text-slate-500 mt-1">
-                      We ensure a fair evaluation
-                      process for every candidate.
+                    <p className="text-slate-500 text-[11px] sm:text-xs mt-0.5 leading-normal">
+                      We ensure an accurate evaluation process for every developer.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Assessment Overview */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="font-bold text-2xl text-[#0B1E66]">
+        <section 
+          className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100"
+          aria-labelledby="overview-heading"
+        >
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-4 border-b border-slate-50 pb-3">
+            <h2 id="overview-heading" className="font-bold text-base sm:text-lg md:text-xl text-[#0B1E66] tracking-tight">
               Assessment Overview
             </h2>
-
-            <p className="text-slate-500">
-              Review all details before you start
+            <p className="text-slate-400 text-[11px] sm:text-xs font-medium">
+              Review all details thoroughly before you start
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             <OverviewCard
-              icon={<Building2 />}
+              icon={Building2}
               title="Company"
               value="Shnoor Technologies"
-              color="bg-blue-500"
+              color="bg-blue-600"
             />
-
             <OverviewCard
-              icon={<Briefcase />}
+              icon={Briefcase}
               title="Role"
               value="Frontend Developer"
-              color="bg-purple-500"
+              color="bg-purple-600"
             />
-
             <OverviewCard
-              icon={<Clock3 />}
+              icon={Clock3}
               title="Duration"
               value="90 Minutes"
-              color="bg-orange-500"
+              color="bg-orange-600"
             />
-
             <OverviewCard
-              icon={<FileText />}
+              icon={FileText}
               title="Questions"
               value="20 Questions"
-              color="bg-teal-500"
+              color="bg-teal-600"
             />
-
             <OverviewCard
-              icon={<Trophy />}
+              icon={Trophy}
               title="Passing Score"
               value="70%"
-              color="bg-green-500"
+              color="bg-green-600"
             />
           </div>
-        </div>
+        </section>
 
-        {/* Bottom Cards */}
-        <div className="grid xl:grid-cols-3 gap-6">
+        {/* Bottom Cards Info Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
           {/* Included */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm">
-            <h3 className="text-2xl font-bold text-[#0B1E66] mb-6">
+          <section 
+            className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100"
+            aria-labelledby="included-heading"
+          >
+            <h3 id="included-heading" className="text-base sm:text-lg font-bold text-[#0B1E66] mb-4 tracking-tight border-b border-slate-50 pb-2">
               What's Included
             </h3>
-
-            <div className="space-y-6">
+            <div className="space-y-4">
               <Feature
-                icon={<Code2 />}
+                icon={Code2}
                 title="Coding Challenges"
                 desc="Solve real-world coding problems"
               />
-
               <Feature
-                icon={<Bug />}
+                icon={Bug}
                 title="Debugging Questions"
-                desc="Identify and fix issues in code"
+                desc="Identify and fix structural flaws in complex systems"
               />
-
               <Feature
-                icon={<BookOpen />}
+                icon={BookOpen}
                 title="MCQs & Technical Theory"
-                desc="Test your technical knowledge"
+                desc="Test your runtime execution knowledge architecture"
               />
-
               <Feature
-                icon={<Brain />}
+                icon={Brain}
                 title="Problem Solving"
-                desc="Assess your logical thinking"
+                desc="Assess critical algorithm engineering strategies"
               />
             </div>
-          </div>
+          </section>
 
           {/* Instructions */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm">
-            <h3 className="text-2xl font-bold text-[#0B1E66] mb-6">
+          <section 
+            className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100"
+            aria-labelledby="instructions-heading"
+          >
+            <h3 id="instructions-heading" className="text-base sm:text-lg font-bold text-[#0B1E66] mb-4 tracking-tight border-b border-slate-50 pb-2">
               Important Instructions
             </h3>
-
-            <div className="space-y-5">
+            <div className="space-y-3.5">
               <Instruction
-                icon={<Globe />}
-                text="Ensure a stable internet connection."
+                icon={Globe}
+                text="Ensure an active, uninterrupted internet setup."
               />
-
               <Instruction
-                icon={<Camera />}
-                text="Keep your camera enabled at all times."
+                icon={Camera}
+                text="Keep hardware camera completely enabled at all times."
               />
-
               <Instruction
-                icon={<Mic />}
-                text="Microphone access is required."
+                icon={Mic}
+                text="Microphone permissions are strictly mandatory."
               />
-
               <Instruction
-                icon={<ShieldCheck />}
-                text="Do not switch tabs or open applications."
+                icon={ShieldCheck}
+                text="Do not cycle web pages or native desktop panels."
               />
-
               <Instruction
-                icon={<Trophy />}
-                text="Suspicious activity may lead to disqualification."
+                icon={Trophy}
+                text="Anomalous processing results can prompt disqualification."
               />
             </div>
-          </div>
+          </section>
 
           {/* Security */}
-          <div className="bg-[#081B65] rounded-3xl p-6 text-white overflow-hidden hover:shadow-2xl transition-all duration-300">
-            <img
-              src={securityImg}
-              alt="Security"
-              className="w-full mb-6"
-            />
+          <section 
+            className="bg-[#081B65] rounded-xl sm:rounded-2xl p-4 sm:p-6 text-white overflow-hidden flex flex-col justify-between sm:col-span-2 xl:col-span-1"
+            aria-labelledby="security-heading"
+          >
+            <div>
+              <img
+                src={securityImg}
+                alt="End-to-end security token encryption workflow diagram"
+                loading="lazy"
+                width="280"
+                height="140"
+                className="w-full max-h-[130px] object-contain mb-4 rounded-xl mx-auto"
+              />
+              <h3 id="security-heading" className="text-lg sm:text-xl md:text-2xl font-extrabold text-center tracking-tight leading-tight">
+                Your Security.<br />Our Priority.
+              </h3>
+              <p className="text-center text-blue-200/90 text-xs mt-2 max-w-md mx-auto leading-relaxed">
+                A safe and highly secure ecosystem designed for fair evaluation parity.
+              </p>
+            </div>
 
-            <h3 className="text-3xl font-bold text-center">
-              Your Security.
-              <br />
-              Our Priority.
-            </h3>
-
-            <p className="text-center text-blue-100 mt-4">
-              A safe and secure assessment
-              environment for a fair evaluation.
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-3 mt-8">
+            <div className="flex flex-wrap justify-center gap-1.5 mt-5">
               <Tag text="Auto Proctoring" />
               <Tag text="Activity Monitoring" />
               <Tag text="Data Protection" />
             </div>
-          </div>
+          </section>
         </div>
 
         {/* Footer CTA */}
-        <div className="bg-white rounded-3xl p-6 flex flex-col md:flex-row justify-between items-center gap-5 shadow-sm">
-          <div>
-            <h3 className="text-xl font-bold text-[#0B1E66]">
+        <footer className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm border border-slate-100">
+          <div className="max-w-3xl">
+            <h3 className="text-sm sm:text-base font-bold text-[#0B1E66] tracking-tight">
               Before you begin
             </h3>
-
-            <p className="text-slate-600 mt-1">
-              Please make sure you have read the
-              instructions carefully to avoid any
-              issues during the assessment.
+            <p className="text-slate-500 text-xs mt-1 leading-relaxed">
+              Please make sure you have fully certified each operational condition listed above to avert unexpected test terminations.
             </p>
           </div>
 
           <button 
-            onClick={() => navigate("/instructions")}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-xl flex items-center gap-2 font-semibold"
+            onClick={handleGoToInstructions}
+            className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 transition-colors text-white px-5 py-3 rounded-xl flex items-center justify-center gap-2 font-semibold text-xs sm:text-sm w-full md:w-auto focus:outline-none focus:ring-4 focus:ring-blue-600/30 group whitespace-nowrap shadow-sm"
           >
             Go to Instructions
-            <ArrowRight size={18} />
+            <ArrowRight size={14} className="transform transition-transform group-hover:translate-x-0.5 sm:w-4 sm:h-4" aria-hidden="true" />
           </button>
-        </div>
-      </div>
+        </footer>
+      </main>
     </div>
   );
 };
-
-const OverviewCard = ({ icon, title, value, color }) => (
-  <div className="border border-slate-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-    <div className={`w-14 h-14 rounded-full ${color} text-white flex items-center justify-center mb-4`}>
-      {icon}
-    </div>
-    <p className="text-slate-500 text-sm">{title}</p>
-    <h4 className="font-bold text-lg text-slate-900 mt-1">
-      {value}
-    </h4>
-  </div>
-);
-
-const Feature = ({ icon, title, desc }) => (
-  <div className="flex gap-4">
-    <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-      {icon}
-    </div>
-    <div>
-      <h4 className="font-semibold text-slate-900">
-        {title}
-      </h4>
-      <p className="text-slate-500 text-sm">
-        {desc}
-      </p>
-    </div>
-  </div>
-);
-
-const Instruction = ({ icon, text }) => (
-  <div className="flex items-center gap-4 border-b pb-4 last:border-none">
-    <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-      {icon}
-    </div>
-    <p className="text-slate-700">{text}</p>
-  </div>
-);
-
-const Tag = ({ text }) => (
-  <div className="border border-blue-400 rounded-xl px-4 py-2 text-sm">
-    {text}
-  </div>
-);
 
 export default Dashboard;

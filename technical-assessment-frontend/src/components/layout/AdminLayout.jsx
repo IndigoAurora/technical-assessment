@@ -1,20 +1,37 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import AdminSidebar from "../admin/AdminSidebar";
 import AdminNavbar from "../admin/AdminNavbar";
 
 const AdminLayout = () => {
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false);
+
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 flex">
       {/* Sidebar */}
-      <AdminSidebar />
+      <AdminSidebar
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+      />
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col min-w-0">
         {/* Navbar */}
-        <AdminNavbar />
+        <AdminNavbar
+          setSidebarOpen={setSidebarOpen}
+        />
 
         {/* Page Content */}
-        <main className="flex-1 p-8 overflow-y-auto">
+        <main
+          className="
+            flex-1
+            overflow-y-auto
+            p-4
+            md:p-6
+            lg:p-8
+          "
+        >
           <Outlet />
         </main>
       </div>
