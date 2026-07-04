@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ShieldAlert,
@@ -12,7 +12,7 @@ import {
 
 const ViolationDetails = () => {
   const navigate = useNavigate();
-  const location = useLocation();
+  
   
   // Grab the dynamic violation ID from the URL path
   const { id } = useParams();
@@ -92,7 +92,8 @@ const ViolationDetails = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => navigate("/admin/violations")}
+             onClick={() => navigate(-1)}
+
             className="w-10 h-10 rounded-xl border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-50"
           >
             <ArrowLeft size={18} />

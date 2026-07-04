@@ -13,7 +13,6 @@ import {
   BookOpen,
   ChevronDown,
   UserCircle2,
-  Activity,
 } from "lucide-react";
 
 const AdminSidebar = () => {
@@ -32,11 +31,6 @@ const AdminSidebar = () => {
       name: "Assessments",
       icon: FileText,
       path: "/admin/assessments",
-    },
-    {
-      name: "Assessment Monitoring",
-      icon: Activity,
-      path: "/admin/assessment-monitoring",
     },
     {
       name: "Questions",
@@ -72,8 +66,9 @@ const AdminSidebar = () => {
 
   return (
     <aside className="w-[270px] min-h-screen bg-[#081B4B] text-white flex flex-col justify-between shrink-0 font-sans shadow-xl">
-      {/* Logo Section */}
+      {/* Top Section */}
       <div>
+        {/* Logo */}
         <div className="px-6 py-7 border-b border-blue-900/60 flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 flex items-center justify-center font-black text-lg shadow-md">
             S
@@ -119,6 +114,7 @@ const AdminSidebar = () => {
 
       {/* Bottom Section */}
       <div className="px-4 pb-4">
+        {/* Admin Card */}
         <div className="bg-[#0B225C] border border-blue-800/40 rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-blue-500/10 flex items-center justify-center">
@@ -145,6 +141,7 @@ const AdminSidebar = () => {
           />
         </div>
 
+        {/* Logout */}
         <button className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-xl bg-red-500/10 text-red-300 hover:bg-red-500/20 transition-all duration-200 font-medium text-sm">
           <LogOut size={16} />
           Logout

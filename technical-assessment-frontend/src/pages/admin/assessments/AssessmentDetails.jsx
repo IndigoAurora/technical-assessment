@@ -66,7 +66,7 @@ const AssessmentDetails = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => navigate("/admin/assessments")}
+            onClick={() => navigate(-1)}
             className="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-slate-50"
           >
             <ArrowLeft size={18} />
@@ -474,9 +474,8 @@ const AssessmentDetails = () => {
 
       <div className="flex justify-end gap-3">
         <button
-          onClick={() =>
-            navigate("/admin/assessments")
-          }
+            onClick={() => navigate(-1)}
+
           className="px-5 py-2.5 border border-slate-200 bg-white rounded-xl font-medium hover:bg-slate-50"
         >
           Back
