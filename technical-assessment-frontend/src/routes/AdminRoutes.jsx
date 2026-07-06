@@ -40,10 +40,14 @@ import CandidateAnswers from "../pages/admin/results/CandidateAnswers";
 /* Violations */
 import ViolationDetails from "../pages/admin/violations/ViolationDetails";
 
+// Updated with console.logs for debugging
 const ProtectedAdminRoute = ({ children }) => {
   const token = localStorage.getItem("adminToken");
 
+  console.log("Admin Token:", token);
+
   if (!token) {
+    console.log("Redirecting to login");
     return (
       <Navigate
         to="/admin/login"
@@ -52,6 +56,7 @@ const ProtectedAdminRoute = ({ children }) => {
     );
   }
 
+  console.log("Access Granted");
   return children;
 };
 
@@ -215,12 +220,12 @@ const AdminRoutes = () => {
         />
       </Route>
 
-      {/* Fallback Catch-All Route */}
+      {/* Updated Fallback Catch-All Route */}
       <Route
         path="*"
         element={
           <Navigate
-            to="/admin/dashboard"
+            to="/admin/login"
             replace
           />
         }

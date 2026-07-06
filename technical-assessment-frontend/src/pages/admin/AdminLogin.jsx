@@ -32,10 +32,21 @@ const AdminLogin = () => {
 
     setIsLoading(true);
 
+    // Added debug log before verification check
+    console.log("Login Attempt:", email, password);
+
     // Temporary frontend login verification
     if (email === "admin@gmail.com" && password === "admin123") {
+      // Added success debug log
+      console.log("Admin Logged In");
+
       localStorage.setItem("adminToken", "admin-authenticated");
-      navigate("/admin/dashboard");
+      localStorage.setItem("adminEmail", email);
+      localStorage.setItem("adminName", "Admin");
+      localStorage.setItem("adminRole", "Administrator");
+
+      // Updated with replace option to clear navigation history stack
+      navigate("/admin/dashboard", { replace: true });
     } else {
       setError("Invalid email or password. Please try again.");
       setIsLoading(false);
